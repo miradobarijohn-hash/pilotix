@@ -1,0 +1,7 @@
+{% extends "_base.html" %}{% block content %}
+<p>Bonjour {{ name }},</p>
+<p>{{ inviter }} vous invite à rejoindre Pilotix en tant que <strong>{{ role_label }}</strong>.</p>
+<p>Pour activer votre compte et choisir votre mot de passe, ouvrez ce lien (valable {{ hours }} heures, utilisable une seule fois) :</p>
+<p><a href="{{ link }}">{{ link }}</a></p>
+<p>Si vous n'attendiez pas cette invitation, ignorez ce message.</p>
+{% endblock %}

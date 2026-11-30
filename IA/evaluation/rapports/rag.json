@@ -1,0 +1,28 @@
+{
+  "questions": 32,
+  "morceaux": 32,
+  "resultats": {
+    "local": {
+      "modeleEmbedding": "local-hash-768",
+      "vecteurs seuls": {
+        "hit@1": 0.812,
+        "hit@3": 0.938,
+        "mrr": 0.891
+      },
+      "mots-clés seuls": {
+        "hit@1": 0.875,
+        "hit@3": 0.969,
+        "mrr": 0.917
+      },
+      "hybride (production)": {
+        "hit@1": 0.844,
+        "hit@3": 0.938,
+        "mrr": 0.905
+      },
+      "echecsHybride": [
+        "Quel est le délai de réponse du support ?",
+        "Que répondre quand le client trouve que c'est trop cher ?"
+      ]
+    }
+  }
+}

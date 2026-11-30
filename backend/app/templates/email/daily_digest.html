@@ -1,0 +1,7 @@
+{% extends "_base.html" %}{% block content %}
+<p>Bonjour {{ name }},</p>
+<p>Voici votre journée :</p>
+<ul>{% for t in tasks %}<li>{{ t }}</li>{% endfor %}</ul>
+{% if alerts %}<p>À surveiller :</p><ul>{% for a in alerts %}<li>{{ a }}</li>{% endfor %}</ul>{% endif %}
+<p><a href="{{ app_url }}">Ouvrir Pilotix</a></p>
+{% endblock %}

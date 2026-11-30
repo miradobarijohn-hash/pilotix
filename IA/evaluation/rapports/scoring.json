@@ -1,0 +1,137 @@
+{
+  "modeles": [
+    {
+      "nom": "lr-202611191932",
+      "type": "régression logistique",
+      "auc": 0.6667,
+      "prAuc": 0.242,
+      "brierScore": 0.1204,
+      "precision": 0.2989,
+      "recall": 0.2385,
+      "f1": 0.2653,
+      "precisionTop20": 0.5,
+      "cv": {
+        "folds": [
+          0.6706,
+          0.7081,
+          0.7038,
+          0.7588,
+          0.7565
+        ],
+        "mean": 0.7196,
+        "std": 0.0337
+      },
+      "equite": {
+        "demographicParityGap": 0.2448,
+        "equalOpportunityGap": 0.5,
+        "alert": true
+      }
+    },
+    {
+      "nom": "rf-202611191932",
+      "type": "forêt aléatoire",
+      "auc": 0.6367,
+      "prAuc": 0.2192,
+      "brierScore": 0.1217,
+      "precision": 0.2089,
+      "recall": 0.4312,
+      "f1": 0.2814,
+      "precisionTop20": 0.45,
+      "cv": {
+        "folds": [
+          0.6602,
+          0.6545,
+          0.6695,
+          0.7313,
+          0.7116
+        ],
+        "mean": 0.6854,
+        "std": 0.0305
+      },
+      "equite": {
+        "demographicParityGap": 0.2601,
+        "equalOpportunityGap": 0.7778,
+        "alert": true
+      }
+    },
+    {
+      "nom": "gb-202611191932",
+      "type": "gradient boosting",
+      "auc": 0.6137,
+      "prAuc": 0.2093,
+      "brierScore": 0.1228,
+      "precision": 0.1735,
+      "recall": 0.5413,
+      "f1": 0.2628,
+      "precisionTop20": 0.45,
+      "cv": {
+        "folds": [
+          0.6505,
+          0.6307,
+          0.6675,
+          0.7363,
+          0.7081
+        ],
+        "mean": 0.6786,
+        "std": 0.0385
+      },
+      "equite": {
+        "demographicParityGap": 0.2806,
+        "equalOpportunityGap": 0.7778,
+        "alert": true
+      }
+    }
+  ],
+  "meilleur": "régression logistique",
+  "references": {
+    "hasard": 0.4909,
+    "ancienneté du contact": 0.5288,
+    "scoring par règles": 0.6545
+  },
+  "gainTop20Pct": 33.9,
+  "derive": {
+    "psiMaxStable": 0.0256,
+    "psiMaxDerive": 0.5833,
+    "variablesEnAlerte": [
+      "engagement"
+    ],
+    "alerteDeclenchee": true,
+    "fausseAlerteSurPeriodeStable": false,
+    "aucTest": 0.6667,
+    "aucJeuDerive": 0.7308,
+    "aucJeuIncomplet": 0.6639,
+    "tauxPositifsDerive": 0.0493
+  },
+  "psiDerive": {
+    "log_employees": 0.0144,
+    "log_budget": 0.0095,
+    "icp_sector": 0.0,
+    "icp_size": 0.0001,
+    "icp_budget": 0.0002,
+    "icp_needs": 0.0043,
+    "engagement": 0.5833,
+    "need_intensity": 0.0099,
+    "urgency": 0.0066,
+    "n_signals": 0.0001,
+    "max_signal_strength": 0.0035,
+    "days_since_signal": 0.0068,
+    "data_quality": 0.0069,
+    "days_since_contact": 0.0044
+  },
+  "psiStable": {
+    "log_employees": 0.0058,
+    "log_budget": 0.0086,
+    "icp_sector": 0.0,
+    "icp_size": 0.0004,
+    "icp_budget": 0.0017,
+    "icp_needs": 0.0098,
+    "engagement": 0.015,
+    "need_intensity": 0.0103,
+    "urgency": 0.0256,
+    "n_signals": 0.0056,
+    "max_signal_strength": 0.011,
+    "days_since_signal": 0.005,
+    "data_quality": 0.0104,
+    "days_since_contact": 0.0043
+  }
+}

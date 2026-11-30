@@ -1,0 +1,14 @@
+{
+  "_note": "Seuils de non-régression des briques d'IA (cahier des charges, § 4.8.8). Une baisse fait échouer executer_tout.py et la CI.",
+  "classifieur_f1_macro_min": 0.85,
+  "classifieur_rappel_desinscription_min": 0.95,
+  "classifieur_desinscriptions_auto_a_tort_max": 0,
+  "scoring_auc_min": 0.60,
+  "scoring_gain_sur_hasard_min": 0.08,
+  "scoring_alerte_derive_attendue": true,
+  "rag_hit3_hybride_min": 0.85,
+  "signaux_f1_min": 0.80,
+  "qualite_rappel_affirmations_min": 0.95,
+  "qualite_cas_corrects_min": 0.85,
+  "bandit_faux_gagnant_max": 0.06
+}

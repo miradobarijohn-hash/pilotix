@@ -1,0 +1,32 @@
+{"question": "Combien de temps dure une migration vers le cloud ?", "document_attendu": "Offre migration cloud"}
+{"question": "Est-ce que la migration coupe le service pendant la journée ?", "document_attendu": "Offre migration cloud"}
+{"question": "Que comprend le forfait de migration ?", "document_attendu": "Offre migration cloud"}
+{"question": "Les données sont-elles sauvegardées tous les jours ?", "document_attendu": "Offre migration cloud"}
+{"question": "Quel est le délai de réponse du support ?", "document_attendu": "Offre migration cloud"}
+{"question": "Pourquoi faire un audit de cybersécurité ?", "document_attendu": "Argumentaire cybersécurité"}
+{"question": "Combien de jours dure l'audit de sécurité ?", "document_attendu": "Argumentaire cybersécurité"}
+{"question": "Combien de postes protège le FortiGate 60F ?", "document_attendu": "Argumentaire cybersécurité"}
+{"question": "Qui installe le pare-feu ?", "document_attendu": "Argumentaire cybersécurité"}
+{"question": "Avez-vous un exemple de client dans la santé ?", "document_attendu": "Cas client (fictif) : clinique privée"}
+{"question": "Quel résultat après le renouvellement des postes de la clinique ?", "document_attendu": "Cas client (fictif) : clinique privée"}
+{"question": "Que répondre quand le client trouve que c'est trop cher ?", "document_attendu": "Réponses aux objections"}
+{"question": "Le prospect a déjà un prestataire, que dire ?", "document_attendu": "Réponses aux objections"}
+{"question": "Peut-on commencer petit si le budget est serré ?", "document_attendu": "Réponses aux objections"}
+{"question": "Quel est le délai de livraison en province ?", "document_attendu": "FAQ commerciale"}
+{"question": "Quels moyens de paiement acceptez-vous ?", "document_attendu": "FAQ commerciale"}
+{"question": "Les factures sont payables à combien de jours ?", "document_attendu": "FAQ commerciale"}
+{"question": "Quelle est la garantie des ordinateurs portables ?", "document_attendu": "FAQ commerciale"}
+{"question": "Livrez-vous rapidement à Antananarivo ?", "document_attendu": "FAQ commerciale"}
+{"question": "Que proposez-vous pour l'ouverture d'une nouvelle agence ?", "document_attendu": "Offre équipement des agences"}
+{"question": "En combien de temps équipez-vous une agence ?", "document_attendu": "Offre équipement des agences"}
+{"question": "Le technicien forme-t-il l'équipe sur place ?", "document_attendu": "Offre équipement des agences"}
+{"question": "Quel est le prix du Lenovo ThinkPad E14 ?", "document_attendu": "Fiche produit : Lenovo ThinkPad E14"}
+{"question": "Avez-vous un switch Cisco 24 ports ?", "document_attendu": "Fiche produit : Switch Cisco 24 ports"}
+{"question": "Proposez-vous un onduleur APC ?", "document_attendu": "Fiche produit : Onduleur APC 1500 VA"}
+{"question": "Combien coûte l'abonnement Microsoft 365 Business ?", "document_attendu": "Fiche produit : Microsoft 365 Business (1 an)"}
+{"question": "Vendez-vous un serveur Dell PowerEdge ?", "document_attendu": "Fiche produit : Serveur Dell PowerEdge T150"}
+{"question": "Faites-vous du développement de site web ?", "document_attendu": "Fiche produit : Développement de site web"}
+{"question": "Avez-vous une formation à la cybersécurité d'une journée ?", "document_attendu": "Fiche produit : Formation cybersécurité (1 jour)"}
+{"question": "Quel antivirus proposez-vous ?", "document_attendu": "Fiche produit : Antivirus ESET (1 an)"}
+{"question": "Installez-vous le câblage réseau ?", "document_attendu": "Fiche produit : Installation réseau et câblage"}
+{"question": "Proposez-vous une borne Wi-Fi Ubiquiti ?", "document_attendu": "Fiche produit : Borne Wi-Fi Ubiquiti U6"}

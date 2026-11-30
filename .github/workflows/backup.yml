@@ -1,0 +1,26 @@
+name: Sauvegarde chiffrée de la base
+
+# Chaque dimanche à 2 h (UTC). La sauvegarde contient des données personnelles : elle est chiffrée avec
+# age (clé publique en secret ; clé privée conservée hors ligne) et gardée 30 jours.
+on:
+  schedule:
+    - cron: "0 2 * * 0"
+  workflow_dispatch:
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Outils
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client age
+      - name: Export et chiffrement
+        env:
+          DATABASE_URL_SYNC: ${{ secrets.DATABASE_URL_SYNC }}   # postgresql://… (sans +asyncpg)
+          AGE_RECIPIENT: ${{ secrets.AGE_PUBLIC_KEY }}
+        run: |
+          pg_dump "$DATABASE_URL_SYNC" --no-owner --format=custom | age -r "$AGE_RECIPIENT" > pilotix-$(date +%F).dump.age
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sauvegarde-pilotix
+          path: "*.dump.age"
+          retention-days: 30

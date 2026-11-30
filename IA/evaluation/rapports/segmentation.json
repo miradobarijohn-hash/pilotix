@@ -1,0 +1,40 @@
+{
+  "kChoisi": 3,
+  "silhouette": {
+    "2": 0.158,
+    "3": 0.123,
+    "4": 0.115,
+    "5": 0.112,
+    "6": 0.111,
+    "7": 0.115,
+    "8": 0.115
+  },
+  "stabiliteARI": {
+    "3": 0.52,
+    "4": 0.377,
+    "5": 0.303,
+    "6": 0.268,
+    "7": 0.425,
+    "8": 0.328
+  },
+  "tauxReponseParSegment": [
+    {
+      "segment": 0,
+      "traits": "Score faible, Engagement faible, Budget faible",
+      "taille": 483,
+      "tauxReponse": 0.101
+    },
+    {
+      "segment": 1,
+      "traits": "Qualité des données faible, Intensité du besoin faible, Effectif faible",
+      "taille": 450,
+      "tauxReponse": 0.138
+    },
+    {
+      "segment": 2,
+      "traits": "Score élevé(e), Intensité du besoin élevé(e), Engagement élevé(e)",
+      "taille": 567,
+      "tauxReponse": 0.206
+    }
+  ]
+}

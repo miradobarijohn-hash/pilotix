@@ -1,0 +1,77 @@
+[
+  {
+    "name": "lr-202611191929",
+    "type": "régression logistique",
+    "auc": 0.6667,
+    "prAuc": 0.242,
+    "f1": 0.2653,
+    "brierScore": 0.1204,
+    "cv": {
+      "folds": [
+        0.6706,
+        0.7081,
+        0.7038,
+        0.7588,
+        0.7565
+      ],
+      "mean": 0.7196,
+      "std": 0.0337
+    },
+    "baselines": {
+      "hasard": 0.4909,
+      "ancienneté du contact": 0.5288,
+      "scoring par règles": 0.6545
+    },
+    "fairnessAlert": true
+  },
+  {
+    "name": "rf-202611191929",
+    "type": "forêt aléatoire",
+    "auc": 0.6367,
+    "prAuc": 0.2192,
+    "f1": 0.2814,
+    "brierScore": 0.1217,
+    "cv": {
+      "folds": [
+        0.6602,
+        0.6545,
+        0.6695,
+        0.7313,
+        0.7116
+      ],
+      "mean": 0.6854,
+      "std": 0.0305
+    },
+    "baselines": {
+      "hasard": 0.4909,
+      "ancienneté du contact": 0.5288,
+      "scoring par règles": 0.6545
+    },
+    "fairnessAlert": true
+  },
+  {
+    "name": "gb-202611191929",
+    "type": "gradient boosting",
+    "auc": 0.6137,
+    "prAuc": 0.2093,
+    "f1": 0.2628,
+    "brierScore": 0.1228,
+    "cv": {
+      "folds": [
+        0.6505,
+        0.6307,
+        0.6675,
+        0.7363,
+        0.7081
+      ],
+      "mean": 0.6786,
+      "std": 0.0385
+    },
+    "baselines": {
+      "hasard": 0.4909,
+      "ancienneté du contact": 0.5288,
+      "scoring par règles": 0.6545
+    },
+    "fairnessAlert": true
+  }
+]

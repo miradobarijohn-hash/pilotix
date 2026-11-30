@@ -1,0 +1,105 @@
+# Pilotix — environnement local complet : docker compose up
+# Interfaces : frontend http://localhost:3000 · API http://localhost:8000/api/docs · e-mails http://localhost:8025
+name: pilotix
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: pilotix
+      POSTGRES_USER: pilotix
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-pilotix}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./backend/scripts/init-db.sql:/docker-entrypoint-initdb.d/init-db.sql:ro
+    ports: ["5433:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pilotix -d pilotix"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    ports: ["6379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: ./backend
+    image: pilotix-api:local
+    # Migrations puis API avec rechargement à chaud (le code de backend/app est monté dans le conteneur).
+    command: ["sh", "-c", "alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload --reload-dir /app/app --timeout-graceful-shutdown 3"]
+    env_file: ./backend/.env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://pilotix:${DB_PASSWORD:-pilotix}@db:5432/pilotix
+      REDIS_URL: redis://redis:6379/0
+      SMTP_HOST: mailpit
+      RUN_MIGRATIONS: "true"
+    volumes:
+      - ./backend/app:/app/app
+      - ./backend/scripts:/app/scripts
+      - ./backend/alembic:/app/alembic
+      - ./backend/models:/app/models
+      - api_storage:/app/storage
+      - ./IA/data/datasets:/app/datasets:ro   # jeux chargés par scripts/charger_donnees.py
+    ports: ["8001:8000"]
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+  worker:
+    image: pilotix-api:local
+    command: ["arq", "app.workers.settings.WorkerSettings"]
+    healthcheck:  # le worker ne sert pas de HTTP : contrôle de la clé de santé écrite par arq dans Redis
+      test: ["CMD", "arq", "--check", "app.workers.settings.WorkerSettings"]
+      interval: 60s
+      timeout: 10s
+      start_period: 30s
+    env_file: ./backend/.env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://pilotix:${DB_PASSWORD:-pilotix}@db:5432/pilotix
+      REDIS_URL: redis://redis:6379/0
+      SMTP_HOST: mailpit
+    volumes:
+      - ./backend/app:/app/app
+      - ./backend/models:/app/models
+      - api_storage:/app/storage
+    depends_on:
+      api: { condition: service_started }
+
+  frontend:
+    # Build Vite + Nginx : sert l'application et relaie /api vers le service api (même origine, cookie de session).
+    build: ./frontend
+    image: pilotix-frontend:local
+    environment:
+      API_UPSTREAM: api:8000
+    ports: ["3000:80"]
+    depends_on:
+      api: { condition: service_started }
+
+  # Variante développement (rechargement à chaud) : docker compose --profile dev up frontend-dev
+  frontend-dev:
+    image: node:20-alpine
+    working_dir: /app
+    command: ["sh", "-c", "npm ci && npx vite --host 0.0.0.0 --port 3000"]
+    environment:
+      API_PROXY_TARGET: http://api:8000
+    volumes:
+      - ./frontend:/app
+      - frontend_node_modules:/app/node_modules
+    ports: ["5173:3000"]
+    depends_on:
+      api: { condition: service_started }
+    profiles: ["dev"]
+
+  mailpit:
+    image: axllent/mailpit
+    ports: ["8025:8025", "1025:1025"]
+
+volumes:
+  pgdata:
+  api_storage:
+  frontend_node_modules:

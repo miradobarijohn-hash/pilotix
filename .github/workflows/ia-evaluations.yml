@@ -1,0 +1,31 @@
+name: IA — évaluations et non-régression
+
+# Toute modification de l'IA (consignes, modèles, règles, données) est réévaluée ; une baisse sous les seuils de
+# IA/evaluation/seuils.json fait échouer la vérification (cahier des charges, § 4.8.8).
+on:
+  pull_request:
+    paths: ["IA/**", "backend/app/ai/**", "backend/app/services/knowledge.py", "backend/app/services/signals.py", ".github/workflows/ia-evaluations.yml"]
+  push:
+    branches: [main]
+    paths: ["IA/**", "backend/app/ai/**"]
+  workflow_dispatch:
+
+jobs:
+  evaluations:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -e "backend[dev,explain]" -r IA/requirements.txt
+      - name: Lint
+        run: ruff check IA
+      - name: Données (reproductibles)
+        run: python IA/data/generer_donnees.py
+      - name: Tests rapides
+        run: pytest IA/tests -q
+      - name: Évaluations et seuils
+        run: python IA/evaluation/executer_tout.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: rapports-ia, path: IA/evaluation/rapports }

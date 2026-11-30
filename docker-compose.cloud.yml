@@ -1,0 +1,36 @@
+# Pilotix — test local avec les services en ligne (Neon, Upstash, Brevo, Gemini, Cloudinary), avant Render / Vercel.
+# Exactement l'image et la commande de Render (migrations puis API + worker dans le même processus),
+# et le frontend Nginx qui relaie /api comme le fera la réécriture Vercel.
+#
+#   cp backend/.env.cloud.example backend/.env.cloud   # puis remplir
+#   docker compose -f docker-compose.cloud.yml up -d --build
+#   docker compose -f docker-compose.cloud.yml exec api python -m scripts.preparer_cloud
+#
+# Frontend : http://localhost:3000   API : http://localhost:8000/health
+name: pilotix-cloud
+
+services:
+  api:
+    build: ./backend
+    image: pilotix-api:local
+    env_file: ./backend/.env.cloud
+    environment:
+      # Seules différences avec Render : http local (cookie non « Secure ») et adresses locales.
+      COOKIE_SECURE: "false"
+      FRONTEND_ORIGIN: http://localhost:3000
+      PUBLIC_API_URL: http://localhost:8000
+      RUN_MIGRATIONS: "true"
+    volumes:
+      - ./backend/models:/app/models          # modèles entraînés en local (envoyés vers Cloudinary par preparer_cloud)
+      - ./IA/data/datasets:/app/datasets:ro
+    ports: ["8000:8000"]
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    image: pilotix-frontend:local
+    environment:
+      API_UPSTREAM: api:8000
+    ports: ["3000:80"]
+    depends_on:
+      api: { condition: service_healthy }

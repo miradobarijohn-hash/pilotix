@@ -1,0 +1,75 @@
+[project]
+name = "pilotix-backend"
+version = "1.0.0"
+description = "API Pilotix : gestion commerciale et prospection assistée par l'IA"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.32",
+  "pydantic>=2.9",
+  "pydantic-settings>=2.6",
+  "email-validator>=2.2",
+  "python-multipart>=0.0.12",
+  "sqlalchemy[asyncio]>=2.0.36",
+  "asyncpg>=0.30",
+  "alembic>=1.14",
+  "pgvector>=0.3.6",
+  "pwdlib[argon2]>=0.2.1",
+  "pyjwt>=2.10",
+  "redis>=5.2",
+  "arq>=0.26",
+  "httpx>=0.28",
+  "google-genai>=1.0",
+  "numpy>=2.0",
+  "scipy>=1.14",
+  "scikit-learn>=1.9.1,<1.10",  # version figée : les modèles joblib en dépendent (voir IA/models)
+  "joblib>=1.4",
+  "jinja2>=3.1",
+  "nh3>=0.2.18",
+  "pypdf>=5.1",
+  "python-docx>=1.1",
+  "trafilatura>=2.0",
+  "feedparser>=6.0",
+  "dnspython>=2.7",
+  "rapidfuzz>=3.10",
+  "cloudinary>=1.41",
+  "fpdf2>=2.8",
+]
+
+[project.optional-dependencies]
+pdf = ["weasyprint>=63"]
+explain = ["shap>=0.46"]
+load = ["locust>=2.32"]
+dev = [
+  "pytest>=8.3",
+  "pytest-asyncio>=0.24",
+  "pytest-cov>=5.0",
+  "ruff>=0.8",
+  "mypy>=1.13",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501", "B008", "UP046", "UP047"]
+
+[tool.ruff.lint.per-file-ignores]
+"app/models/__init__.py" = ["F401"]
+"tests/conftest.py" = ["E402"]
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]

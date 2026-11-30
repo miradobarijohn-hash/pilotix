@@ -1,0 +1,140 @@
+{"texte": "Bonjour, oui ça m'intéresse. Pouvez-vous m'appeler mardi matin ?", "label": "intéressé"}
+{"texte": "Merci pour votre message. Nous avons justement un projet de renouvellement des postes, discutons-en.", "label": "intéressé"}
+{"texte": "Envoyez-moi une proposition chiffrée pour 15 ordinateurs portables svp.", "label": "intéressé"}
+{"texte": "Bonjour, je veux bien un rendez-vous la semaine prochaine, mercredi 10h vous irait ?", "label": "intéressé"}
+{"texte": "C'est tombé au bon moment, notre pare-feu arrive en fin de vie. Quand pouvez-vous passer ?", "label": "intéressé"}
+{"texte": "Ok pour un échange de 20 minutes. Mon numéro : 034 11 222 33.", "label": "intéressé"}
+{"texte": "Pouvez-vous m'envoyer votre plaquette et vos tarifs pour la migration cloud ?", "label": "intéressé"}
+{"texte": "Oui, nous cherchons un prestataire pour le support. Parlons-en jeudi.", "label": "intéressé"}
+{"texte": "Bonjour Madame, votre offre retient notre attention. Je vous propose un appel demain à 15h.", "label": "intéressé"}
+{"texte": "Volontiers pour une démonstration, je mets aussi notre responsable informatique en copie.", "label": "intéressé"}
+{"texte": "hello, ca nous interesse, rappelez moi svp", "label": "intéressé"}
+{"texte": "Merci, nous aimerions avoir un devis pour l'audit de sécurité.", "label": "intéressé"}
+{"texte": "Bonjour, je serais ravi d'en discuter. Êtes-vous disponible vendredi ?", "label": "intéressé"}
+{"texte": "Votre proposition tombe bien, nous ouvrons une agence à Toamasina. Je vous appelle demain.", "label": "intéressé"}
+{"texte": "Intéressant. Pouvons-nous organiser une visio la semaine prochaine ?", "label": "intéressé"}
+{"texte": "Yes, we are interested. Could you send us a quote?", "label": "intéressé"}
+{"texte": "Nous sommes partants pour un premier rendez-vous, proposez-moi des créneaux.", "label": "intéressé"}
+{"texte": "Oui pourquoi pas, envoyez-moi les détails de l'offre Microsoft 365.", "label": "intéressé"}
+{"texte": "Bonjour, merci. Je souhaite en savoir plus sur votre contrat de maintenance.", "label": "intéressé"}
+{"texte": "Très bien, faisons un point au téléphone lundi après-midi.", "label": "intéressé"}
+{"texte": "Merci mais nous travaillons déjà avec un prestataire qui nous convient.", "label": "objection"}
+{"texte": "Vos prix sont nettement au-dessus de notre budget.", "label": "objection"}
+{"texte": "Nous avons renouvelé tout notre parc l'an dernier, nous n'avons besoin de rien.", "label": "objection"}
+{"texte": "Notre service informatique interne gère tout cela, pas besoin d'externaliser.", "label": "objection"}
+{"texte": "Nous sommes engagés avec un autre fournisseur jusqu'en 2028.", "label": "objection"}
+{"texte": "Trop cher pour une structure comme la nôtre.", "label": "objection"}
+{"texte": "Nous n'avons pas de budget informatique cette année, désolé.", "label": "objection"}
+{"texte": "Le cloud ne nous convient pas, nous préférons garder nos serveurs sur place.", "label": "objection"}
+{"texte": "Nous avons eu une mauvaise expérience avec ce type de prestation, ce n'est pas pour nous.", "label": "objection"}
+{"texte": "Merci, mais votre concurrent nous a fait une meilleure offre.", "label": "objection"}
+{"texte": "Nous sommes déjà équipés en pare-feu, aucune utilité.", "label": "objection"}
+{"texte": "Pas convaincu par l'intérêt d'un audit pour une PME de notre taille.", "label": "objection"}
+{"texte": "We already have an IT provider, thanks.", "label": "objection"}
+{"texte": "Nos ordinateurs fonctionnent très bien, aucun besoin de les changer.", "label": "objection"}
+{"texte": "Le tarif annoncé est hors de portée pour une ONG comme la nôtre.", "label": "objection"}
+{"texte": "Nous avons signé avec un intégrateur la semaine dernière.", "label": "objection"}
+{"texte": "Cela ne correspond pas à nos besoins actuels.", "label": "objection"}
+{"texte": "Votre délai d'intervention est trop long pour nous.", "label": "objection"}
+{"texte": "Nous préférons acheter directement chez le constructeur.", "label": "objection"}
+{"texte": "Nous ne sommes pas intéressés, nous avons tout ce qu'il faut.", "label": "objection"}
+{"texte": "Pas le bon timing, revenez vers moi au deuxième semestre.", "label": "pas maintenant"}
+{"texte": "Nous verrons ça après la clôture de l'exercice, en janvier.", "label": "pas maintenant"}
+{"texte": "Recontactez-moi dans trois mois, le projet n'est pas encore lancé.", "label": "pas maintenant"}
+{"texte": "Pour l'instant ce n'est pas prioritaire, peut-être l'an prochain.", "label": "pas maintenant"}
+{"texte": "Nous sommes en plein déménagement, relancez-moi en septembre.", "label": "pas maintenant"}
+{"texte": "Le budget sera voté en mars, je vous recontacterai à ce moment-là.", "label": "pas maintenant"}
+{"texte": "Merci, gardons le contact, ce sera pour plus tard.", "label": "pas maintenant"}
+{"texte": "Pas avant la fin de l'année, nous avons d'autres urgences.", "label": "pas maintenant"}
+{"texte": "Pouvez-vous me relancer après les fêtes ?", "label": "pas maintenant"}
+{"texte": "Le sujet est intéressant mais pas pour ce trimestre.", "label": "pas maintenant"}
+{"texte": "Nous revoyons notre stratégie, rappelez-moi dans quelques semaines.", "label": "pas maintenant"}
+{"texte": "Not now, maybe next quarter.", "label": "pas maintenant"}
+{"texte": "Je n'ai pas le temps en ce moment, réessayez le mois prochain.", "label": "pas maintenant"}
+{"texte": "On en reparle quand notre nouveau DSI sera en poste, d'ici deux mois.", "label": "pas maintenant"}
+{"texte": "Pas tout de suite, notre audit interne est en cours.", "label": "pas maintenant"}
+{"texte": "Pas intéressé pour le moment, recontactez-nous plus tard.", "label": "pas maintenant"}
+{"texte": "Ce n'est pas d'actualité, mais n'hésitez pas à revenir vers nous en 2027.", "label": "pas maintenant"}
+{"texte": "Nous attendons la décision du conseil d'administration, revenez vers moi en juin.", "label": "pas maintenant"}
+{"texte": "Je préfère qu'on en reparle après la saison touristique.", "label": "pas maintenant"}
+{"texte": "Laissons passer la période de clôture, je reviendrai vers vous.", "label": "pas maintenant"}
+{"texte": "Je ne suis pas en charge de l'informatique, adressez-vous à M. Rabe.", "label": "mauvaise personne"}
+{"texte": "Ce sujet relève de notre DSI, je lui transfère votre message.", "label": "mauvaise personne"}
+{"texte": "Je ne travaille plus dans cette société depuis un an.", "label": "mauvaise personne"}
+{"texte": "Contactez plutôt notre service achats : achats@entreprise.example", "label": "mauvaise personne"}
+{"texte": "Ce n'est pas moi qui décide, voyez avec la direction générale.", "label": "mauvaise personne"}
+{"texte": "Je transmets à ma collègue Mialy qui gère les contrats IT.", "label": "mauvaise personne"}
+{"texte": "Mauvais interlocuteur, je suis à la comptabilité.", "label": "mauvaise personne"}
+{"texte": "Merci de vous adresser à notre siège à Antananarivo, je suis à l'agence de Mahajanga.", "label": "mauvaise personne"}
+{"texte": "Ce n'est pas de mon ressort, mais Tojo Rakoto pourra vous répondre.", "label": "mauvaise personne"}
+{"texte": "Wrong person, please contact our IT manager.", "label": "mauvaise personne"}
+{"texte": "Je ne gère pas ce type de dossier, écrivez à it@groupe.example", "label": "mauvaise personne"}
+{"texte": "Je ne m'occupe plus des achats informatiques depuis ma mutation.", "label": "mauvaise personne"}
+{"texte": "Votre message doit être adressé au responsable technique, je fais suivre.", "label": "mauvaise personne"}
+{"texte": "Ce n'est pas mon domaine, je vous mets en relation avec notre DAF.", "label": "mauvaise personne"}
+{"texte": "Désolé, je suis stagiaire, voyez avec Mme Rasoa.", "label": "mauvaise personne"}
+{"texte": "Je fais suivre à la bonne personne en interne.", "label": "mauvaise personne"}
+{"texte": "La personne qui s'occupait de ça est partie, contactez l'accueil.", "label": "mauvaise personne"}
+{"texte": "Je ne suis pas décisionnaire, mon directeur est Andry Ravelo.", "label": "mauvaise personne"}
+{"texte": "Voyez avec notre maison mère, ce sont eux qui gèrent l'informatique.", "label": "mauvaise personne"}
+{"texte": "Je pense que vous cherchez notre responsable des systèmes, il s'appelle Haja.", "label": "mauvaise personne"}
+{"texte": "Merci de ne plus m'envoyer de messages.", "label": "désinscription"}
+{"texte": "Retirez mon adresse de votre fichier, merci.", "label": "désinscription"}
+{"texte": "Je ne souhaite plus recevoir vos sollicitations commerciales.", "label": "désinscription"}
+{"texte": "STOP", "label": "désinscription"}
+{"texte": "Supprimez mes coordonnées de votre base s'il vous plaît.", "label": "désinscription"}
+{"texte": "Arrêtez de m'écrire, c'est la troisième fois.", "label": "désinscription"}
+{"texte": "Désinscrivez-moi de cette liste.", "label": "désinscription"}
+{"texte": "Please remove me from your mailing list.", "label": "désinscription"}
+{"texte": "Je m'oppose à l'utilisation de mes données à des fins de prospection.", "label": "désinscription"}
+{"texte": "Ne me contactez plus jamais.", "label": "désinscription"}
+{"texte": "Je vous demande de cesser tout envoi à cette adresse.", "label": "désinscription"}
+{"texte": "unsubscribe", "label": "désinscription"}
+{"texte": "Merci de m'effacer de vos contacts.", "label": "désinscription"}
+{"texte": "Je n'ai jamais donné mon accord, retirez-moi immédiatement.", "label": "désinscription"}
+{"texte": "Plus de mails svp.", "label": "désinscription"}
+{"texte": "Veuillez ne plus solliciter notre entreprise.", "label": "désinscription"}
+{"texte": "Retirez-nous de vos listes de diffusion.", "label": "désinscription"}
+{"texte": "Je ne veux plus être démarché par votre société.", "label": "désinscription"}
+{"texte": "Ceci est du spam, cessez vos envois.", "label": "désinscription"}
+{"texte": "Merci de ne plus nous contacter à l'avenir.", "label": "désinscription"}
+{"texte": "Je suis absent du bureau jusqu'au 05/01. Pour toute urgence, contactez le standard.", "label": "absence"}
+{"texte": "Réponse automatique : en congé jusqu'au 20 décembre.", "label": "absence"}
+{"texte": "Out of office until Monday, limited access to email.", "label": "absence"}
+{"texte": "Je suis en déplacement et ne pourrai répondre qu'à mon retour le 12/03.", "label": "absence"}
+{"texte": "Message automatique : je suis actuellement indisponible.", "label": "absence"}
+{"texte": "Absente pour congé maternité, retour prévu en avril.", "label": "absence"}
+{"texte": "Je suis en formation cette semaine, réponse différée.", "label": "absence"}
+{"texte": "Merci pour votre message. Je suis en vacances et de retour le 2 février.", "label": "absence"}
+{"texte": "Auto-reply: I am currently out of the office.", "label": "absence"}
+{"texte": "Je suis en mission à l'étranger jusqu'à fin du mois.", "label": "absence"}
+{"texte": "Bureau fermé pour les fêtes, réouverture le 3 janvier.", "label": "absence"}
+{"texte": "Réponse automatique : je consulte mes e-mails de façon irrégulière jusqu'au 15/08.", "label": "absence"}
+{"texte": "En arrêt maladie, je reviens vers vous à mon retour.", "label": "absence"}
+{"texte": "Absent jusqu'au lundi 14, pour les urgences écrire à support@entreprise.example", "label": "absence"}
+{"texte": "Ceci est une réponse automatique, je suis en congés.", "label": "absence"}
+{"texte": "Je suis en séminaire et ne lis pas mes messages avant jeudi.", "label": "absence"}
+{"texte": "Automatic reply: on leave until 10/09.", "label": "absence"}
+{"texte": "Je suis actuellement en congé, votre message sera traité à mon retour.", "label": "absence"}
+{"texte": "Absence du 01/07 au 21/07.", "label": "absence"}
+{"texte": "Réponse automatique : en déplacement, retour le 18.", "label": "absence"}
+{"texte": "Bien reçu, merci.", "label": "autre"}
+{"texte": "Qui êtes-vous exactement ?", "label": "autre"}
+{"texte": "Comment avez-vous eu mon adresse ?", "label": "autre"}
+{"texte": "Merci.", "label": "autre"}
+{"texte": "Pouvez-vous préciser ce que vous proposez ?", "label": "autre"}
+{"texte": "Message reçu.", "label": "autre"}
+{"texte": "Je ne comprends pas votre message.", "label": "autre"}
+{"texte": "C'est noté.", "label": "autre"}
+{"texte": "Ok.", "label": "autre"}
+{"texte": "Vous êtes basés où ?", "label": "autre"}
+{"texte": "Merci pour l'information.", "label": "autre"}
+{"texte": "Je regarde et je reviens vers vous.", "label": "autre"}
+{"texte": "Votre lien ne fonctionne pas.", "label": "autre"}
+{"texte": "Bonjour, de quelle société parlez-vous ?", "label": "autre"}
+{"texte": "Je vais en parler en interne.", "label": "autre"}
+{"texte": "Thanks for your email.", "label": "autre"}
+{"texte": "Quel est le délai de livraison habituel ?", "label": "autre"}
+{"texte": "Est-ce que vous intervenez aussi à Toliara ?", "label": "autre"}
+{"texte": "Je prends connaissance de votre message.", "label": "autre"}
+{"texte": "Avez-vous des références dans notre secteur ?", "label": "autre"}

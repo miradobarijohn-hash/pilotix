@@ -1,0 +1,70 @@
+{
+  "systemes": {
+    "Règles": {
+      "precision": 1.0,
+      "rappel": 1.0,
+      "f1": 1.0,
+      "faussesDetectionsSansSignal": 0,
+      "textesSansSignal": 11
+    }
+  },
+  "parType": [
+    [
+      "recrutement",
+      8,
+      8,
+      1.0,
+      1.0
+    ],
+    [
+      "levée de fonds",
+      5,
+      5,
+      1.0,
+      1.0
+    ],
+    [
+      "lancement produit",
+      3,
+      3,
+      1.0,
+      1.0
+    ],
+    [
+      "ouverture site",
+      6,
+      6,
+      1.0,
+      1.0
+    ],
+    [
+      "refonte site",
+      6,
+      6,
+      1.0,
+      1.0
+    ],
+    [
+      "changement de poste",
+      5,
+      5,
+      1.0,
+      1.0
+    ],
+    [
+      "appel d'offres",
+      5,
+      5,
+      1.0,
+      1.0
+    ],
+    [
+      "actualité",
+      0,
+      0,
+      null,
+      null
+    ]
+  ],
+  "erreurs": []
+}

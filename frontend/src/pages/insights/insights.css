@@ -1,0 +1,348 @@
+/* Styles propres aux pages IA (analyses, laboratoire) et réutilisés par l'administration. */
+
+/* ---------- Matrice de confusion ---------- */
+.cm-wrap {
+  overflow-x: auto;
+}
+.cm {
+  border-collapse: separate;
+  border-spacing: 4px;
+  font-size: var(--text-sm);
+  margin: 0 auto;
+}
+.cm th {
+  font-weight: 500;
+  color: var(--muted);
+  padding: 4px 6px;
+  text-align: center;
+  white-space: nowrap;
+}
+.cm tbody th {
+  text-align: right;
+}
+.cm td {
+  min-width: 64px;
+  height: 56px;
+  text-align: center;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--primary) calc(var(--cm-alpha, 0.1) * 100%), transparent);
+  transition: background var(--dur) var(--ease);
+}
+.cm td.cm-good {
+  background: color-mix(in srgb, var(--success) calc(var(--cm-alpha, 0.1) * 100%), transparent);
+}
+.cm td.cm-bad {
+  background: color-mix(in srgb, var(--danger) calc(var(--cm-alpha, 0.1) * 80%), transparent);
+}
+.cm td b {
+  display: block;
+  font-size: var(--text-base);
+}
+.cm td .xs {
+  color: var(--muted);
+}
+.cm-corner {
+  text-align: left !important;
+}
+
+/* ---------- Markdown ---------- */
+.md {
+  font-size: var(--text-md);
+  line-height: 1.6;
+  color: var(--text-2);
+}
+.md h2,
+.md h3,
+.md h4,
+.md h5 {
+  color: var(--text);
+  margin: 1.2em 0 0.4em;
+}
+.md h2 {
+  font-size: var(--text-xl);
+  margin-top: 0;
+}
+.md h3 {
+  font-size: var(--text-lg);
+}
+.md h4,
+.md h5 {
+  font-size: var(--text-base);
+}
+.md p {
+  margin: 0.5em 0;
+}
+.md ul,
+.md ol {
+  margin: 0.4em 0;
+  padding-left: 22px;
+}
+.md code {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  background: var(--surface-3);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+.md .table-wrap {
+  margin: 0.6em 0;
+}
+
+/* ---------- Sélecteur de compte ---------- */
+.picker {
+  position: relative;
+  min-width: 0;
+}
+.picker-value {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 38px;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  flex-wrap: wrap;
+}
+.picker-value:hover {
+  border-color: var(--border-strong);
+}
+.picker-menu {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  max-height: 320px;
+  overflow-y: auto;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  padding: 4px;
+  animation: fade-in 140ms var(--ease);
+}
+.picker-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  text-align: left;
+  cursor: pointer;
+  flex-wrap: wrap;
+}
+.picker-option:hover,
+.picker-option:focus-visible {
+  background: var(--surface-3);
+  outline: none;
+}
+
+.method-line {
+  margin-top: 8px;
+}
+
+/* ---------- Copilote ---------- */
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 280px;
+  max-height: 62vh;
+  overflow-y: auto;
+  padding: 4px 2px 8px;
+  scroll-behavior: smooth;
+}
+.chat-q {
+  align-self: flex-end;
+  max-width: min(80%, 560px);
+  background: var(--primary);
+  color: var(--primary-text);
+  padding: 9px 14px;
+  border-radius: 14px 14px 4px 14px;
+  font-size: var(--text-md);
+  animation: rise-in 180ms var(--ease);
+}
+.chat-a {
+  align-self: flex-start;
+  width: min(100%, 860px);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  padding: 12px 14px;
+  border-radius: 14px 14px 14px 4px;
+  animation: rise-in 220ms var(--ease);
+}
+.chat-a .table-wrap {
+  margin-top: 10px;
+  max-height: 320px;
+  overflow: auto;
+}
+.chat-compose {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  margin-top: 8px;
+}
+.chat-compose .textarea {
+  min-height: 42px;
+  resize: none;
+}
+
+/* ---------- Cartes de recommandations ---------- */
+.reco {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+}
+.reco dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 12px;
+  margin: 0;
+  font-size: var(--text-sm);
+}
+.reco dt {
+  color: var(--muted);
+}
+.reco dd {
+  margin: 0;
+  min-width: 0;
+}
+.reco-foot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ---------- Barres de PSI (dérive) ---------- */
+.psi-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 210px) 1fr 64px 108px;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--text-sm);
+  padding: 4px 0;
+}
+.psi-track {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+.psi-track > span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 999px;
+  transition: width 600ms var(--ease);
+}
+.psi-mark {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 1.5px;
+  background: var(--text-2);
+  opacity: 0.5;
+}
+@media (max-width: 640px) {
+  .psi-row {
+    grid-template-columns: 1fr 64px;
+  }
+  .psi-row .psi-track {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+  .psi-row .badge {
+    display: none;
+  }
+}
+
+/* ---------- Barres horizontales simples ---------- */
+.hbar {
+  display: grid;
+  grid-template-columns: minmax(110px, 190px) 1fr 70px;
+  gap: 10px;
+  align-items: center;
+  font-size: var(--text-sm);
+  padding: 3px 0;
+}
+.hbar-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+.hbar-track > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--primary);
+  transition: width 600ms var(--ease);
+}
+
+/* ---------- Divers ---------- */
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 10px;
+}
+.metric {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  background: var(--surface);
+}
+.metric .xs {
+  color: var(--muted);
+}
+.metric b {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--text-base);
+  margin-top: 2px;
+}
+.metric.best {
+  border-color: color-mix(in srgb, var(--success) 50%, var(--border));
+  background: color-mix(in srgb, var(--success) 7%, var(--surface));
+}
+.compare-table td.best {
+  color: var(--success);
+  font-weight: 600;
+}
+.slider-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.slider-row .range {
+  flex: 1;
+}
+.sub-nav {
+  margin-bottom: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .chat-q,
+  .chat-a,
+  .picker-menu {
+    animation: none;
+  }
+}
+
+/* Onglets nombreux : ne pas comprimer les icônes, défiler horizontalement. */
+.tabs.no-shrink > .tab {
+  flex: none;
+}

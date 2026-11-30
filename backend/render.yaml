@@ -1,0 +1,33 @@
+# Blueprint Render : service web Docker gratuit (API + worker dans le même conteneur).
+services:
+  - type: web
+    name: pilotix-api
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: false            # déploiement déclenché par la CI une fois les tests verts
+    envVars:
+      - { key: ENV, value: production }
+      - { key: RUN_WORKER_IN_PROCESS, value: "true" }
+      - { key: WORKER_POLL_SECONDS, value: "10" }   # quota de commandes Upstash gratuit
+      - { key: PYTHONUNBUFFERED, value: "1" }
+      - { key: COOKIE_SECURE, value: "true" }
+      - { key: EMAIL_PROVIDER, value: brevo }
+      - { key: DEMO_MODE, value: "true" }
+      - { key: DATABASE_URL, sync: false }       # Neon (postgresql+asyncpg://…?ssl=require)
+      - { key: REDIS_URL, sync: false }          # Upstash (rediss://…)
+      - { key: JWT_SECRET, generateValue: true }
+      - { key: CRON_SECRET, sync: false }
+      - { key: BREVO_WEBHOOK_SECRET, generateValue: true }
+      - { key: FRONTEND_ORIGIN, sync: false }
+      - { key: PUBLIC_API_URL, sync: false }
+      - { key: GEMINI_API_KEY, sync: false }
+      - { key: BREVO_API_KEY, sync: false }
+      - { key: EMAIL_FROM, sync: false }
+      - { key: EMAIL_REPLY_DOMAIN, sync: false }
+      - { key: DEMO_EMAIL_ALLOWLIST, sync: false }
+      - { key: CLOUDINARY_URL, sync: false }
+      - { key: SENTRY_DSN, sync: false }

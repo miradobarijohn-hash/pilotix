@@ -1,0 +1,18 @@
+{
+  "routes": [
+    { "path": "/connexion", "title": "Connexion de démonstration" },
+    { "path": "/", "title": "Tableau de bord" },
+    { "path": "/ventes", "title": "Ventes" },
+    { "path": "/devis", "title": "Devis" },
+    { "path": "/facturation", "title": "Facturation" },
+    { "path": "/pipeline", "title": "Pipeline commercial" },
+    { "path": "/clients", "title": "Clients" },
+    { "path": "/prospects", "title": "Prospects" },
+    { "path": "/catalogue", "title": "Produits et services" },
+    { "path": "/stock", "title": "Gestion de stock" },
+    { "path": "/utilisateurs", "title": "Comptes utilisateurs" },
+    { "path": "/activites", "title": "Activités et tâches" },
+    { "path": "/analyses", "title": "Analyses et IA" },
+    { "path": "/gouvernance", "title": "Qualité et gouvernance" }
+  ]
+}

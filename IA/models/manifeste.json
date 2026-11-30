@@ -1,0 +1,200 @@
+{
+  "modeles": {
+    "classifieur_reponses.joblib": {
+      "sha256": "cf2b4865ead085d69b6a0be0ea0c8da0f47ced99e250b4af3967514e75fff785",
+      "tailleOctets": 233954,
+      "exporteLe": "2026-11-19T19:42:29+00:00",
+      "environnement": {
+        "python": "3.13.7",
+        "scikit-learn": "1.9.1",
+        "numpy": "2.5.5",
+        "joblib": "1.6.0"
+      },
+      "brique": "classification des réponses",
+      "version": "reponses-tfidf-v1",
+      "type": "TF-IDF (mots + caractères) + régression logistique",
+      "contenu": "dict joblib : pipeline, labels, version",
+      "entree": "texte brut de la réponse",
+      "sortie": "une des 7 classes",
+      "copieDe": "backend/app/ai/assets/reply_classifier.joblib (fichier chargé par l'application)",
+      "donnees": {
+        "entrainement": "1345 réponses générées (reponses_entrainement.csv)",
+        "test": "140 réponses annotées à la main (reponses_test_manuelles.jsonl)",
+        "sha256Entrainement": "db8f9b4354de2c10f641f9091e528bc8ccb7f33115ddd956963f7a02f64fed71"
+      },
+      "metriquesTest": {
+        "f1Macro": 0.9347,
+        "exactitude": 0.9357,
+        "kappa": 0.925,
+        "rappelDesinscription": 1.0
+      },
+      "regularisationC": 0.5,
+      "ficheModele": "model_cards/classifieur_reponses.md",
+      "dependance": "app.ai.classify.normalize_reply doit être importable (référencée par le pipeline)",
+      "utilisation": "commun.charger_modele(fichier)['pipeline'].predict([texte])"
+    },
+    "scoring_foret_aleatoire.joblib": {
+      "sha256": "9c5a645709e39e01fd1b9f8ea6e0aff9887ae436f9c92310c2a421aec7c76512",
+      "tailleOctets": 364345,
+      "exporteLe": "2026-11-19T19:29:57+00:00",
+      "environnement": {
+        "python": "3.13.7",
+        "scikit-learn": "1.9.1",
+        "numpy": "2.5.5",
+        "joblib": "1.6.0"
+      },
+      "brique": "scoring",
+      "version": "rf-202611191929",
+      "type": "forêt aléatoire",
+      "meilleur": false,
+      "contenu": "dict joblib : pipeline (préparation + modèle), calibrator (isotonique), ci_bins, features, reference_probs (rang centile), reference_row",
+      "entree": "DataFrame avec les colonnes de app.ai.features.FEATURES",
+      "sortie": "probabilité de réponse positive",
+      "donnees": {
+        "fichier": "prospects_synthetiques.csv",
+        "lignes": 3000,
+        "sha256": "c15a50e88630047c2c234adca45d9999afac8bb891c6ef817ceb015c0839cd55",
+        "synthetiques": true,
+        "decoupage": "temporel : 64 % entraînement, 11 % calibration, 25 % test"
+      },
+      "metriquesTest": {
+        "auc": 0.6367,
+        "prAuc": 0.2192,
+        "brier": 0.1217,
+        "f1": 0.2814,
+        "seuil": 0.1623
+      },
+      "validationCroisee": {
+        "folds": [
+          0.6602,
+          0.6545,
+          0.6695,
+          0.7313,
+          0.7116
+        ],
+        "mean": 0.6854,
+        "std": 0.0305
+      },
+      "ficheModele": "model_cards/scoring_forêt_aléatoire.md",
+      "utilisation": "commun.charger_modele(fichier) puis app.ai.ml.predict(LoadedModel(nom, sha, bundle), lignes)"
+    },
+    "scoring_gradient_boosting.joblib": {
+      "sha256": "ad28f3c8a470496596db0edf1fe23dc82f1178848060b594fe6e2366699ffd07",
+      "tailleOctets": 107520,
+      "exporteLe": "2026-11-19T19:29:57+00:00",
+      "environnement": {
+        "python": "3.13.7",
+        "scikit-learn": "1.9.1",
+        "numpy": "2.5.5",
+        "joblib": "1.6.0"
+      },
+      "brique": "scoring",
+      "version": "gb-202611191929",
+      "type": "gradient boosting",
+      "meilleur": false,
+      "contenu": "dict joblib : pipeline (préparation + modèle), calibrator (isotonique), ci_bins, features, reference_probs (rang centile), reference_row",
+      "entree": "DataFrame avec les colonnes de app.ai.features.FEATURES",
+      "sortie": "probabilité de réponse positive",
+      "donnees": {
+        "fichier": "prospects_synthetiques.csv",
+        "lignes": 3000,
+        "sha256": "c15a50e88630047c2c234adca45d9999afac8bb891c6ef817ceb015c0839cd55",
+        "synthetiques": true,
+        "decoupage": "temporel : 64 % entraînement, 11 % calibration, 25 % test"
+      },
+      "metriquesTest": {
+        "auc": 0.6137,
+        "prAuc": 0.2093,
+        "brier": 0.1228,
+        "f1": 0.2628,
+        "seuil": 0.1724
+      },
+      "validationCroisee": {
+        "folds": [
+          0.6505,
+          0.6307,
+          0.6675,
+          0.7363,
+          0.7081
+        ],
+        "mean": 0.6786,
+        "std": 0.0385
+      },
+      "ficheModele": "model_cards/scoring_gradient_boosting.md",
+      "utilisation": "commun.charger_modele(fichier) puis app.ai.ml.predict(LoadedModel(nom, sha, bundle), lignes)"
+    },
+    "scoring_regression_logistique.joblib": {
+      "sha256": "8c72b9c2879616430172b9ddadf449f5562f10815b13ef17f689a953bf1cda89",
+      "tailleOctets": 3863,
+      "exporteLe": "2026-11-19T19:29:57+00:00",
+      "environnement": {
+        "python": "3.13.7",
+        "scikit-learn": "1.9.1",
+        "numpy": "2.5.5",
+        "joblib": "1.6.0"
+      },
+      "brique": "scoring",
+      "version": "lr-202611191929",
+      "type": "régression logistique",
+      "meilleur": true,
+      "contenu": "dict joblib : pipeline (préparation + modèle), calibrator (isotonique), ci_bins, features, reference_probs (rang centile), reference_row",
+      "entree": "DataFrame avec les colonnes de app.ai.features.FEATURES",
+      "sortie": "probabilité de réponse positive",
+      "donnees": {
+        "fichier": "prospects_synthetiques.csv",
+        "lignes": 3000,
+        "sha256": "c15a50e88630047c2c234adca45d9999afac8bb891c6ef817ceb015c0839cd55",
+        "synthetiques": true,
+        "decoupage": "temporel : 64 % entraînement, 11 % calibration, 25 % test"
+      },
+      "metriquesTest": {
+        "auc": 0.6667,
+        "prAuc": 0.242,
+        "brier": 0.1204,
+        "f1": 0.2653,
+        "seuil": 0.2188
+      },
+      "validationCroisee": {
+        "folds": [
+          0.6706,
+          0.7081,
+          0.7038,
+          0.7588,
+          0.7565
+        ],
+        "mean": 0.7196,
+        "std": 0.0337
+      },
+      "ficheModele": "model_cards/scoring_régression_logistique.md",
+      "utilisation": "commun.charger_modele(fichier) puis app.ai.ml.predict(LoadedModel(nom, sha, bundle), lignes)"
+    },
+    "segmentation_reference.joblib": {
+      "sha256": "1897cc1d7ebbc52972af0828bf776752a5b31512571798815ccf9b903f4e3a46",
+      "tailleOctets": 2685,
+      "exporteLe": "2026-11-19T19:34:21+00:00",
+      "environnement": {
+        "python": "3.13.7",
+        "scikit-learn": "1.9.1",
+        "numpy": "2.5.5",
+        "joblib": "1.6.0"
+      },
+      "brique": "segmentation",
+      "version": "kmeans-k3",
+      "type": "standardisation + k-means (+ ACP pour l'affichage)",
+      "contenu": "dict joblib : pipeline, pca, features, traits",
+      "entree": "valeurs numériques des variables ['log_employees', 'log_budget', 'engagement', 'need_intensity', 'urgency', 'data_quality', 'score']",
+      "sortie": "numéro de segment",
+      "donnees": {
+        "fichier": "prospects_synthetiques.csv (échantillon de 1 500)",
+        "synthetiques": true
+      },
+      "metriquesTest": {
+        "silhouette": 0.123,
+        "stabiliteARI": 0.52
+      },
+      "remarque": "Référence uniquement : le produit recalcule les segments sur les prospects réels de chaque organisation.",
+      "utilisation": "commun.charger_modele(fichier)['pipeline'].predict(X)"
+    }
+  },
+  "avertissement": "Fichiers joblib (format pickle) : leur chargement peut exécuter du code. Ne charger que des fichiers dont l'empreinte SHA-256 correspond à ce manifeste (voir charger_modele)."
+}

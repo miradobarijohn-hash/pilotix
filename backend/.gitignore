@@ -1,0 +1,13 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+storage/
+/models/
+*.joblib
+!app/ai/assets/*.joblib
+.env.cloud
+.env.*.local

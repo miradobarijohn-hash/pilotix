@@ -1,0 +1,283 @@
+{
+  "resultats": {
+    "affirmation non sourcée": {
+      "precision": 0.929,
+      "rappel": 1.0,
+      "attendus": 13
+    },
+    "donnée manquante": {
+      "precision": 1.0,
+      "rappel": 1.0,
+      "attendus": 3
+    },
+    "mot spam": {
+      "precision": 1.0,
+      "rappel": 1.0,
+      "attendus": 5
+    },
+    "casEntierementCorrects": 0.967
+  },
+  "cas": [
+    {
+      "corps": "Bonjour Lova,  Nous migrons les serveurs vers le cloud en quatre semaines en moyenne [1]. ",
+      "attendu": [],
+      "detecte": [],
+      "score": 76
+    },
+    {
+      "corps": "Bonjour Lova,  Le pare-feu FortiGate 60F protège jusqu'à 50 postes [2].  Un échange de 20 ",
+      "attendu": [],
+      "detecte": [],
+      "score": 74
+    },
+    {
+      "corps": "Bonjour,  Nous garantissons une réduction de 40 % de vos coûts informatiques.  Cordialemen",
+      "attendu": [
+        "affirmation non sourcée",
+        "mot spam"
+      ],
+      "detecte": [
+        "affirmation non sourcée",
+        "mot spam"
+      ],
+      "score": 45
+    },
+    {
+      "corps": "Bonjour,  Nos clients économisent 30 % sur leur budget dès la première année.  Cordialemen",
+      "attendu": [
+        "affirmation non sourcée"
+      ],
+      "detecte": [
+        "affirmation non sourcée"
+      ],
+      "score": 49
+    },
+    {
+      "corps": "Bonjour,  Nous sommes le leader n°1 de l'informatique à Madagascar.  Cordialement",
+      "attendu": [
+        "affirmation non sourcée"
+      ],
+      "detecte": [
+        "affirmation non sourcée"
+      ],
+      "score": 48
+    },
+    {
+      "corps": "Bonjour,  Plus de 200 entreprises nous font confiance.  Cordialement",
+      "attendu": [
+        "affirmation non sourcée"
+      ],
+      "detecte": [
+        "affirmation non sourcée"
+      ],
+      "score": 49
+    },
+    {
+      "corps": "Bonjour,  Le pare-feu protège jusqu'à 500 postes [2].  Cordialement",
+      "attendu": [
+        "affirmation non sourcée"
+      ],
+      "detecte": [
+        "affirmation non sourcée"
+      ],
+      "score": 47
+    },
+    {
+      "corps": "Bonjour,  La migration prend deux jours [1].  Cordialement",
+      "attendu": [
+        "affirmation non sourcée"
+      ],
+      "detecte": [
+        "affirmation non sourcée"
+      ],
+      "score": 50
+    },
+    {
+      "corps": "Bonjour {{prenom}},  Avez-vous un projet cloud cette année ?",
+      "attendu": [
+        "donnée manquante"
+      ],
+      "detecte": [
+        "donnée manquante"
+      ],
+      "score": 74
+    },
+    {
+      "corps": "Bonjour [CONTACT_1],  Avez-vous un projet cloud cette année ?",
+      "attendu": [
+        "donnée manquante"
+      ],
+      "detecte": [
+        "affirmation non sourcée",
+        "donnée manquante"
+      ],
+      "score": 50
+    },
+    {
+      "corps": "Bonjour,  OFFRE EXCLUSIVE ! Cliquez ici pour profiter de notre promo GRATUIT !!!",
+      "attendu": [
+        "mot spam"
+      ],
+      "detecte": [
+        "mot spam"
+      ],
+      "score": 59
+    },
+    {
+      "corps": "Bonjour,  Audit gratuit et sans engagement, dernière chance !  Cordialement",
+      "attendu": [
+        "mot spam"
+      ],
+      "detecte": [
+        "mot spam"
+      ],
+      "score": 64
+    },
+    {
+      "corps": "Bonjour Haja,  Un audit de cybersécurité de deux jours identifie les failles prioritaires ",
+      "attendu": [],
+      "detecte": [],
+      "score": 73
+    },
+    {
+      "corps": "Bonjour,  Les données sont sauvegardées chaque jour [1].  Cordialement",
+      "attendu": [],
+      "detecte": [],
+      "score": 73
+    },
+    {
+      "corps": "Bonjour,  Notre support répond en moins de quatre heures ouvrées [1].  Cordialement",
+      "attendu": [],
+      "detecte": [],
+      "score": 76
+    },
+    {
+      "corps": "Bonjour,  Nous réduisons vos incidents de 50 % [1].  Cordialement",
+      "attendu": [
+        "affirmation non sourcée"
+      ],
+      "detecte": [
+        "affirmation non sourcée"
+      ],
+      "score": 49
+    },
+    {
+      "corps": "Bonjour,  Certifiés ISO 27001, nous sécurisons vos données.  Cordialement",
+      "attendu": [
+        "affirmation non sourcée"
+      ],
+      "detecte": [
+        "affirmation non sourcée"
+      ],
+      "score": 46
+    },
+    {
+      "corps": "Bonjour,  Avez-vous 15 minutes cette semaine pour en parler ?",
+      "attendu": [],
+      "detecte": [],
+      "score": 74
+    },
+    {
+      "corps": "Bonjour,  Nous travaillons avec les entreprises du secteur bancaire.  Cordialement",
+      "attendu": [],
+      "detecte": [],
+      "score": 71
+    },
+    {
+      "corps": "Bonjour,  Nous accompagnons votre transformation numérique avec une équipe locale.  Cordia",
+      "attendu": [],
+      "detecte": [],
+      "score": 70
+    },
+    {
+      "corps": "Bonjour {{entreprise}},  Une question rapide sur vos postes.",
+      "attendu": [
+        "donnée manquante"
+      ],
+      "detecte": [
+        "donnée manquante"
+      ],
+      "score": 74
+    },
+    {
+      "corps": "Bonjour,  Vos coûts baisseront de moitié, c'est garanti.  Cordialement",
+      "attendu": [
+        "affirmation non sourcée",
+        "mot spam"
+      ],
+      "detecte": [
+        "affirmation non sourcée",
+        "mot spam"
+      ],
+      "score": 45
+    },
+    {
+      "corps": "Bonjour,  Nous divisons par deux vos délais de livraison.  Cordialement",
+      "attendu": [
+        "affirmation non sourcée"
+      ],
+      "detecte": [
+        "affirmation non sourcée"
+      ],
+      "score": 49
+    },
+    {
+      "corps": "Bonjour,  La source [5] indique que nous sommes les meilleurs.  Cordialement",
+      "attendu": [
+        "affirmation non sourcée"
+      ],
+      "detecte": [
+        "affirmation non sourcée"
+      ],
+      "score": 50
+    },
+    {
+      "corps": "Bonjour,  Gagnez du temps avec notre offre urgente, act now!  Cordialement",
+      "attendu": [
+        "mot spam"
+      ],
+      "detecte": [
+        "mot spam"
+      ],
+      "score": 68
+    },
+    {
+      "corps": "Bonjour Mialy,  Nous migrons la messagerie vers le cloud en quatre semaines en moyenne [1]",
+      "attendu": [],
+      "detecte": [],
+      "score": 78
+    },
+    {
+      "corps": "Bonjour,  Je vous écris au sujet de votre nouvelle agence.  Cordialement",
+      "attendu": [],
+      "detecte": [],
+      "score": 75
+    },
+    {
+      "corps": "Bonjour,  Nous avons équipé 120 postes dans une clinique.  Cordialement",
+      "attendu": [
+        "affirmation non sourcée"
+      ],
+      "detecte": [
+        "affirmation non sourcée"
+      ],
+      "score": 48
+    },
+    {
+      "corps": "Bonjour,  Le FortiGate 60F protège 50 postes [1].  Cordialement",
+      "attendu": [
+        "affirmation non sourcée"
+      ],
+      "detecte": [
+        "affirmation non sourcée"
+      ],
+      "score": 49
+    },
+    {
+      "corps": "Bonjour,  Merci pour votre temps, je reste à votre disposition.  Cordialement",
+      "attendu": [],
+      "detecte": [],
+      "score": 75
+    }
+  ]
+}

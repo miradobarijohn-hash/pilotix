@@ -1,0 +1,17 @@
+name: Tâches planifiées (réveil du serveur gratuit)
+
+# Toutes les 15 minutes, de 6 h à 20 h à Madagascar (UTC+3), du lundi au samedi.
+# GitHub peut retarder ces exécutions et les désactive après 60 jours sans activité sur le dépôt.
+on:
+  schedule:
+    - cron: "*/15 3-17 * * 1-6"
+  workflow_dispatch:
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Appel de /internal/cron/tick
+        run: |
+          curl -fsS --retry 3 --retry-delay 30 --max-time 120 -X POST \
+            -H "X-Cron-Secret: ${{ secrets.CRON_SECRET }}" "${{ secrets.API_URL }}/api/v1/internal/cron/tick"

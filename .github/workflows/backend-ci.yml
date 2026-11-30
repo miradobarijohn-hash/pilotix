@@ -1,0 +1,61 @@
+name: Backend — tests et déploiement
+
+on:
+  pull_request:
+    paths: ["backend/**", ".github/workflows/backend-ci.yml"]
+  push:
+    branches: [main]
+    paths: ["backend/**", ".github/workflows/backend-ci.yml"]
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env: { POSTGRES_DB: pilotix_test, POSTGRES_USER: pilotix, POSTGRES_PASSWORD: pilotix }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U pilotix" --health-interval 5s --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -e ".[dev,explain]"
+      - name: Lint
+        run: ruff check app tests scripts
+      - name: Migrations sur base vide
+        env: { DATABASE_URL: "postgresql+asyncpg://pilotix:pilotix@localhost:5432/pilotix_test" }
+        run: alembic upgrade head && alembic downgrade base
+      - name: Tests et couverture de la logique métier (objectif : 70 %)
+        run: pytest -q --cov=app/services --cov=app/ai --cov-report=term-missing:skip-covered --cov-report=xml
+      - name: Contrôle du seuil de couverture (70 %)
+        # Bloquant dès que COVERAGE_ENFORCE=true est défini dans les variables du dépôt (à activer après la première mesure).
+        run: coverage report --fail-under=70 || [ "${{ vars.COVERAGE_ENFORCE }}" != "true" ]
+      - name: Audit des dépendances
+        run: pip install pip-audit && pip-audit --skip-editable || true
+
+  image:
+    needs: tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construction de l'image
+        run: docker build -t pilotix-api:ci backend
+      - name: Analyse de sécurité de l'image (Trivy)
+        uses: aquasecurity/trivy-action@0.28.0
+        with: { image-ref: "pilotix-api:ci", severity: "CRITICAL,HIGH", ignore-unfixed: true, exit-code: "0" }
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    needs: [tests, image]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Déclenche le déploiement Render
+        run: curl -fsS -X POST "${{ secrets.RENDER_DEPLOY_HOOK }}"

@@ -1,0 +1,50 @@
+{
+  "version": "reponses-tfidf-v1",
+  "entraineLe": "2026-11-19T19:42:29.743272+00:00",
+  "sha256": "cf2b4865ead085d69b6a0be0ea0c8da0f47ced99e250b4af3967514e75fff785",
+  "taille": 233954,
+  "donneesEntrainement": "1345 réponses générées (reponses_entrainement.csv)",
+  "donneesTest": "140 réponses annotées à la main (reponses_test_manuelles.jsonl)",
+  "controleFuite": "aucune phrase du test présente dans l'entraînement",
+  "analyseErreurs": "Les gabarits ont été enrichis après une analyse d'erreurs sur ce jeu de test : le score est donc optimiste ; une validation sur de vraies réponses (corrections de la boîte de réception) est nécessaire.",
+  "regularisationC": 0.5,
+  "f1MacroValidationCroisee": 1.0,
+  "test": {
+    "modele": {
+      "f1Macro": 0.9347,
+      "exactitude": 0.9357,
+      "kappa": 0.925,
+      "rappelDesinscription": 1.0,
+      "f1ParClasse": {
+        "intéressé": 0.9744,
+        "objection": 0.9268,
+        "pas maintenant": 0.9091,
+        "mauvaise personne": 0.9524,
+        "désinscription": 0.9756,
+        "absence": 0.9474,
+        "autre": 0.8571
+      }
+    },
+    "regles": {
+      "f1Macro": 0.6152,
+      "exactitude": 0.5786,
+      "kappa": 0.5083,
+      "rappelDesinscription": 0.9,
+      "f1ParClasse": {
+        "intéressé": 0.6452,
+        "objection": 0.5185,
+        "pas maintenant": 0.5185,
+        "mauvaise personne": 0.5185,
+        "désinscription": 0.9474,
+        "absence": 0.75,
+        "autre": 0.4082
+      }
+    }
+  },
+  "environnement": {
+    "python": "3.13.7",
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.5",
+    "joblib": "1.6.0"
+  }
+}

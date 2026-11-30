@@ -1,0 +1,62 @@
+# Nginx du frontend Pilotix : sert l'application (SPA) et relaie /api vers le backend.
+# Même origine pour le navigateur : le cookie de session httpOnly fonctionne sans CORS.
+# ${API_UPSTREAM} est remplacé au démarrage (image officielle nginx, dossier templates).
+
+server {
+  listen 80;
+  server_name _;
+  root /usr/share/nginx/html;
+  index index.html;
+  client_max_body_size 20m;
+  server_tokens off;
+
+  gzip on;
+  gzip_comp_level 6;
+  gzip_min_length 1024;
+  gzip_types text/plain text/css application/javascript application/json image/svg+xml application/manifest+json;
+
+  # En-têtes de sécurité (hérités par les blocs location qui ne définissent pas leurs propres add_header).
+  add_header X-Content-Type-Options "nosniff" always;
+  add_header X-Frame-Options "DENY" always;
+  add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+  add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
+  add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://images.unsplash.com https://res.cloudinary.com; font-src 'self' data:; connect-src 'self'; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'" always;
+
+  location = /healthz {
+    access_log off;
+    default_type text/plain;
+    return 200 "ok";
+  }
+
+  # API : SSE (notifications, génération en direct) => pas de mise en tampon, délai long.
+  location /api/ {
+    proxy_pass http://${API_UPSTREAM};
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    # Écrase l'en-tête reçu : un client ne peut pas usurper son adresse (limites de connexion par IP).
+    proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_set_header Connection "";
+    proxy_buffering off;
+    proxy_cache off;
+    proxy_read_timeout 3600s;
+  }
+
+  location = /health {
+    proxy_pass http://${API_UPSTREAM}/health;
+  }
+
+  # Fichiers versionnés par Vite (nom avec empreinte) : cache d'un an.
+  location /assets/ {
+    access_log off;
+    expires 1y;
+    try_files $uri =404;
+  }
+
+  # Application monopage : toute autre route renvoie index.html (jamais mis en cache).
+  location / {
+    try_files $uri $uri/ /index.html;
+    expires -1;
+  }
+}

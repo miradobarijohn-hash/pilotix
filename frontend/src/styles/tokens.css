@@ -1,0 +1,157 @@
+/* Jetons de design Pilotix — thème « commercial » clair et sombre.
+   Palette de marque : dégradé magenta → violet → cyan (voir public/logo.svg). */
+
+:root {
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-script: "Pacifico", cursive;
+
+  --brand-magenta: #d946ef;
+  --brand-violet: #7c3aed;
+  --brand-cyan: #22d3ee;
+  --brand-gradient: linear-gradient(135deg, #d946ef 0%, #7c3aed 50%, #22d3ee 100%);
+
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-md: 0.875rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.0625rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.625rem;
+
+  --sidebar-w: 248px;
+  --topbar-h: 60px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur: 180ms;
+}
+
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f5f6fa;
+  --bg-elevated: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f8f9fc;
+  --surface-3: #eef0f6;
+  --border: #e3e6ef;
+  --border-strong: #cdd2e0;
+  --text: #0f172a;
+  --text-2: #334155;
+  --muted: #64748b;
+  --faint: #94a3b8;
+
+  --primary: #6d28d9;
+  --primary-hover: #5b21b6;
+  --primary-soft: #f1ebff;
+  --primary-text: #ffffff;
+  --accent: #0891b2;
+  --accent-soft: #e0f7fb;
+
+  --success: #047857;
+  --success-soft: #e3f6ee;
+  --warning: #b45309;
+  --warning-soft: #fdf2e1;
+  --danger: #c81e1e;
+  --danger-soft: #fdeaea;
+  --info: #1d4ed8;
+  --info-soft: #e8efff;
+
+  --tier-hot: #c2410c;
+  --tier-hot-soft: #ffedd5;
+  --tier-warm: #a16207;
+  --tier-warm-soft: #fef6d8;
+  --tier-cold: #475569;
+  --tier-cold-soft: #eef2f7;
+
+  --chart-1: #7c3aed;
+  --chart-2: #0891b2;
+  --chart-3: #f59e0b;
+  --chart-4: #10b981;
+  --chart-5: #e11d48;
+  --chart-6: #64748b;
+  --chart-grid: #e8ebf2;
+  --chart-axis: #94a3b8;
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 6px 16px -8px rgba(15, 23, 42, 0.12);
+  --shadow-lg: 0 20px 48px -16px rgba(15, 23, 42, 0.28);
+  --overlay: rgba(15, 23, 42, 0.42);
+  --focus: 0 0 0 3px rgba(124, 58, 237, 0.28);
+  --sidebar-bg: #0b1020;
+  --sidebar-text: #c7cde0;
+  --sidebar-muted: #7d86a6;
+  --sidebar-active: rgba(167, 139, 250, 0.16);
+  --sidebar-border: #1b2340;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b1020;
+  --bg-elevated: #121a33;
+  --surface: #121a33;
+  --surface-2: #161f3d;
+  --surface-3: #1c2648;
+  --border: #243055;
+  --border-strong: #33416d;
+  --text: #e6e9f5;
+  --text-2: #c6cbe0;
+  --muted: #98a1c0;
+  --faint: #6b7597;
+
+  --primary: #a78bfa;
+  --primary-hover: #c4b5fd;
+  --primary-soft: rgba(167, 139, 250, 0.14);
+  --primary-text: #120a2a;
+  --accent: #22d3ee;
+  --accent-soft: rgba(34, 211, 238, 0.12);
+
+  --success: #34d399;
+  --success-soft: rgba(52, 211, 153, 0.13);
+  --warning: #fbbf24;
+  --warning-soft: rgba(251, 191, 36, 0.13);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+  --info: #93c5fd;
+  --info-soft: rgba(147, 197, 253, 0.13);
+
+  --tier-hot: #fb923c;
+  --tier-hot-soft: rgba(251, 146, 60, 0.14);
+  --tier-warm: #facc15;
+  --tier-warm-soft: rgba(250, 204, 21, 0.12);
+  --tier-cold: #a5b4cf;
+  --tier-cold-soft: rgba(165, 180, 207, 0.12);
+
+  --chart-1: #a78bfa;
+  --chart-2: #22d3ee;
+  --chart-3: #fbbf24;
+  --chart-4: #34d399;
+  --chart-5: #fb7185;
+  --chart-6: #94a3b8;
+  --chart-grid: #1e2849;
+  --chart-axis: #6b7597;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.35), 0 8px 20px -10px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 24px 56px -18px rgba(0, 0, 0, 0.7);
+  --overlay: rgba(3, 6, 18, 0.66);
+  --focus: 0 0 0 3px rgba(167, 139, 250, 0.35);
+  --sidebar-bg: #080c19;
+  --sidebar-text: #c7cde0;
+  --sidebar-muted: #6f7898;
+  --sidebar-active: rgba(167, 139, 250, 0.16);
+  --sidebar-border: #161d36;
+}

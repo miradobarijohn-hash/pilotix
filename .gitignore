@@ -1,0 +1,12 @@
+# Secrets et fichiers locaux (jamais dans le dépôt)
+.env
+.env.*
+!.env.example
+!.env.cloud.example
+*.dump
+node_modules/
+*.DS_Store
+# Logs
+logs
+*.log
+venv*

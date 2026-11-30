@@ -1,0 +1,31 @@
+name: Entraînement des modèles de scoring
+
+# Manuel : l'entraînement ne tourne pas sur Render gratuit (512 Mo). Les modèles sont enregistrés en base
+# (artefacts sur Cloudinary, vérifiés par empreinte SHA-256) puis activés depuis le laboratoire.
+on:
+  workflow_dispatch:
+    inputs:
+      activate_best:
+        description: "Activer automatiquement le meilleur modèle"
+        type: boolean
+        default: false
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -e ".[explain]"
+      - name: Entraînement, évaluation, enregistrement
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          REDIS_URL: ${{ secrets.REDIS_URL }}
+          CLOUDINARY_URL: ${{ secrets.CLOUDINARY_URL }}
+        run: python ../IA/training/train.py --register ${{ inputs.activate_best && '--activate-best' || '' }}
+      - uses: actions/upload-artifact@v4
+        with: { name: fiches-modeles, path: IA/model_cards }

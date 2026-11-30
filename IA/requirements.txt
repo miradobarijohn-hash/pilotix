@@ -1,0 +1,6 @@
+# Dépendances du dossier IA (en plus de celles du backend, réutilisé directement).
+# Installation : pip install -e "../backend[dev,explain]" -r requirements.txt
+matplotlib>=3.9
+nbformat>=5.10
+nbclient>=0.10
+ipykernel>=6.29

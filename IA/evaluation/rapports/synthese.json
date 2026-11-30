@@ -1,0 +1,72 @@
+{
+  "date": "2026-11-19T19:34:21.369567+00:00",
+  "controles": [
+    {
+      "indicateur": "Classifieur — F1 macro",
+      "valeur": 0.9347,
+      "seuil": "≥ 0.85",
+      "ok": true
+    },
+    {
+      "indicateur": "Classifieur — rappel désinscription",
+      "valeur": 1.0,
+      "seuil": "≥ 0.95",
+      "ok": true
+    },
+    {
+      "indicateur": "Classifieur — désinscriptions auto à tort",
+      "valeur": 0,
+      "seuil": "≤ 0",
+      "ok": true
+    },
+    {
+      "indicateur": "Scoring — meilleure AUC",
+      "valeur": 0.6667,
+      "seuil": "≥ 0.6",
+      "ok": true
+    },
+    {
+      "indicateur": "Scoring — gain sur le hasard",
+      "valeur": 0.176,
+      "seuil": "≥ 0.08",
+      "ok": true
+    },
+    {
+      "indicateur": "Scoring — alerte de dérive (sans fausse alerte)",
+      "valeur": true,
+      "seuil": "oui",
+      "ok": true
+    },
+    {
+      "indicateur": "RAG — hit@3 hybride",
+      "valeur": 0.938,
+      "seuil": "≥ 0.85",
+      "ok": true
+    },
+    {
+      "indicateur": "Signaux — F1 (règles)",
+      "valeur": 1.0,
+      "seuil": "≥ 0.8",
+      "ok": true
+    },
+    {
+      "indicateur": "Qualité — rappel affirmations non sourcées",
+      "valeur": 1.0,
+      "seuil": "≥ 0.95",
+      "ok": true
+    },
+    {
+      "indicateur": "Qualité — cas entièrement corrects",
+      "valeur": 0.967,
+      "seuil": "≥ 0.85",
+      "ok": true
+    },
+    {
+      "indicateur": "Bandit — faux gagnant sans différence",
+      "valeur": 0.043,
+      "seuil": "≤ 0.06",
+      "ok": true
+    }
+  ],
+  "ok": true
+}

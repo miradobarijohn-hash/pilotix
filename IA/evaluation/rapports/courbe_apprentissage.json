@@ -1,0 +1,90 @@
+{
+  "aucRegles": 0.6545,
+  "resultats": {
+    "régression logistique": [
+      {
+        "taille": 100,
+        "positifs": 16,
+        "auc": 0.588,
+        "ecartType": 0.0421
+      },
+      {
+        "taille": 200,
+        "positifs": 32,
+        "auc": 0.608,
+        "ecartType": 0.0375
+      },
+      {
+        "taille": 400,
+        "positifs": 64,
+        "auc": 0.6406,
+        "ecartType": 0.0251
+      },
+      {
+        "taille": 800,
+        "positifs": 128,
+        "auc": 0.6534,
+        "ecartType": 0.0144
+      },
+      {
+        "taille": 1600,
+        "positifs": 255,
+        "auc": 0.6699,
+        "ecartType": 0.0072
+      },
+      {
+        "taille": 2250,
+        "positifs": 359,
+        "auc": 0.6712,
+        "ecartType": 0.0
+      }
+    ],
+    "gradient boosting": [
+      {
+        "taille": 100,
+        "positifs": 16,
+        "auc": 0.5,
+        "ecartType": 0.0
+      },
+      {
+        "taille": 200,
+        "positifs": 32,
+        "auc": 0.5823,
+        "ecartType": 0.0353
+      },
+      {
+        "taille": 400,
+        "positifs": 64,
+        "auc": 0.6021,
+        "ecartType": 0.0426
+      },
+      {
+        "taille": 800,
+        "positifs": 128,
+        "auc": 0.6081,
+        "ecartType": 0.0326
+      },
+      {
+        "taille": 1600,
+        "positifs": 255,
+        "auc": 0.6348,
+        "ecartType": 0.013
+      },
+      {
+        "taille": 2250,
+        "positifs": 359,
+        "auc": 0.6207,
+        "ecartType": 0.0
+      }
+    ]
+  },
+  "seuils": {
+    "régression logistique": 1600,
+    "gradient boosting": null
+  },
+  "conclusion": {
+    "régression logistique": "bat les règles de façon stable à partir d'environ 1600 issues (255 réponses positives)",
+    "gradient boosting": "ne bat pas les règles de façon stable sur ces tailles"
+  },
+  "figure": "/mnt/Data/Ketrika_2026/mirado/IA/evaluation/rapports/figures/courbe_apprentissage.png"
+}

@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-19T18:46:09.968366+00:00",
+  "validation": "TimeSeriesSplit(5) sur les 75 % les plus anciens",
+  "modeles": {
+    "régression logistique": {
+      "parametres": {
+        "C": 0.05
+      },
+      "aucValidationDefaut": 0.6979,
+      "aucValidationRegle": 0.7039,
+      "retenu": true,
+      "aucTestDefaut": 0.6562,
+      "aucTestApresReglage": 0.6667
+    },
+    "forêt aléatoire": {
+      "parametres": {
+        "max_depth": 8,
+        "max_features": 0.4703,
+        "min_samples_leaf": 20,
+        "n_estimators": 188
+      },
+      "aucValidationDefaut": 0.6686,
+      "aucValidationRegle": 0.6748,
+      "retenu": true,
+      "aucTestDefaut": 0.6586,
+      "aucTestApresReglage": 0.6367
+    },
+    "gradient boosting": {
+      "parametres": {
+        "l2_regularization": 2.2674,
+        "learning_rate": 0.03167,
+        "max_depth": 4,
+        "max_iter": 323,
+        "min_samples_leaf": 73
+      },
+      "aucValidationDefaut": 0.6611,
+      "aucValidationRegle": 0.6759,
+      "retenu": true,
+      "aucTestDefaut": 0.6095,
+      "aucTestApresReglage": 0.6137
+    }
+  }
+}
