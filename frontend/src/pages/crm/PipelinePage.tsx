@@ -173,7 +173,7 @@ export default function PipelinePage() {
     },
     { key: "stage", header: "Étape", sortValue: (o) => [...OPEN_STAGES, ...CLOSED_STAGES].indexOf(stageOf(o) as never), render: (o) => <StatusBadge status={stageOf(o)} /> },
     { key: "amount", header: "Montant", align: "right", sortValue: (o) => o.amount, render: (o) => money(o.amount) },
-    { key: "proba", header: "Proba.", align: "right", hideBelow: 700, sortValue: (o) => o.probability, render: (o) => `${o.probability} %` },
+    { key: "proba", header: "Proba.", align: "right", hideBelow: 700, sortValue: (o) => o.probability, render: (o) => `${o.probability} %${o.mlWinProbability ? ` · IA ${o.mlWinProbability.probability} %` : ""}` },
     { key: "weighted", header: "Pondéré", align: "right", hideBelow: 900, sortValue: (o) => o.weightedAmount, render: (o) => money(o.weightedAmount) },
     {
       key: "due",
@@ -400,7 +400,9 @@ function OppCard({
       <span className="muted xs truncate">{o.accountName}</span>
       <div className="spread">
         <b className="num">{moneyShort(o.amount)}</b>
-        <span className="xs muted num">{o.probability} %</span>
+        <span className="xs muted num" title={o.mlWinProbability ? `Saisie : ${o.probability} %. Estimation du modèle : ${o.mlWinProbability.probability} % (indicatif).` : undefined}>
+          {o.probability} %{o.mlWinProbability ? ` · IA ${o.mlWinProbability.probability} %` : ""}
+        </span>
       </div>
       <div className="row-wrap" style={{ gap: 4 }}>
         {o.dueDate && (
@@ -613,6 +615,20 @@ function OpportunityDrawer({ id, onClose, onEdit, onMove }: { id?: string; onClo
               <div className="stat-value" style={{ marginTop: 2 }}>{money(o.weightedAmount)}</div>
             </div>
           </div>
+          {o.mlWinProbability && (
+            <div className="crm-box" style={{ marginTop: 8 }}>
+              <div className="muted xs">Estimation du modèle (indicative)</div>
+              <div className="stat-value" style={{ marginTop: 2 }}>
+                {o.mlWinProbability.probability} %
+                {o.mlWinProbability.ciLow !== null && o.mlWinProbability.ciHigh !== null && (
+                  <span className="muted xs"> (intervalle {o.mlWinProbability.ciLow}–{o.mlWinProbability.ciHigh} %)</span>
+                )}
+              </div>
+              <div className="muted xs">
+                Probabilité de réponse positive estimée sur le compte (modèle {o.mlWinProbability.modelVersion}). Elle ne remplace pas votre probabilité saisie ({o.probability} %).
+              </div>
+            </div>
+          )}
 
           <div className="stack-sm">
             <h4 className="crm-section-title">Étape</h4>

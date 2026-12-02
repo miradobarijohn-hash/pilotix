@@ -3,8 +3,8 @@ import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { useAuth, type Role } from "./auth/AuthProvider";
 import { AppLayout } from "./layout/AppLayout";
 import { ConfirmHost, EmptyState, ButtonLink, PageLoader, Toaster } from "./components/ui";
+import { CookieBanner } from "./components/CookieBanner";
 import { ActivationPage, ForcePasswordChangePage, ForgotPasswordPage, LoginPage, ResetPasswordPage } from "./pages/auth/AuthPages";
-import { Compass } from "lucide-react";
 
 // Chaque page est chargée à la demande : le premier affichage reste léger.
 const DashboardPage = lazy(() => import("./pages/dashboard/DashboardPage"));
@@ -33,11 +33,18 @@ const SettingsPage = lazy(() => import("./pages/admin/SettingsPage"));
 const ProfilePage = lazy(() => import("./pages/admin/ProfilePage"));
 const AboutPage = lazy(() => import("./pages/help/AboutPage"));
 const DemoTourPage = lazy(() => import("./pages/help/DemoTourPage"));
+// Pages publiques (accueil, textes légaux, 404) : accessibles sans connexion.
+const LandingPage = lazy(() => import("./pages/public/LandingPage"));
+const NotFoundPage = lazy(() => import("./pages/public/NotFoundPage"));
+const PrivacyPage = lazy(() => import("./pages/public/LegalPages").then((m) => ({ default: m.PrivacyPage })));
+const TermsPage = lazy(() => import("./pages/public/LegalPages").then((m) => ({ default: m.TermsPage })));
 
 function RequireAuth({ children }: { children: ReactNode }) {
   const { status, user } = useAuth();
   const location = useLocation();
   if (status === "loading") return <PageLoader label="Ouverture de votre session…" />;
+  // Un visiteur qui arrive sur la racine voit d'abord la page d'accueil et son appel à l'action ; les autres adresses mènent à la connexion.
+  if (status === "anonymous" && location.pathname === "/") return <Navigate to="/accueil" replace />;
   if (status === "anonymous") return <Navigate to="/connexion" replace state={{ from: location.pathname + location.search }} />;
   if (user?.mustChangePassword) return <ForcePasswordChangePage />;
   return <>{children}</>;
@@ -62,18 +69,13 @@ function RoleGate({ roles, children }: { roles: Role[]; children: ReactNode }) {
   return <>{children}</>;
 }
 
-function NotFound() {
-  return (
-    <EmptyState icon={<Compass />} title="Page introuvable" action={<ButtonLink to="/" variant="primary">Retour au tableau de bord</ButtonLink>}>
-      Le lien suivi n'existe pas ou plus.
-    </EmptyState>
-  );
-}
-
 export default function App() {
   return (
     <>
       <Routes>
+        <Route path="/accueil" element={<S><LandingPage /></S>} />
+        <Route path="/confidentialite" element={<S><PrivacyPage /></S>} />
+        <Route path="/conditions" element={<S><TermsPage /></S>} />
         <Route path="/connexion" element={<PublicOnly><LoginPage /></PublicOnly>} />
         <Route path="/mot-de-passe/oublie" element={<ForgotPasswordPage />} />
         <Route path="/mot-de-passe/nouveau" element={<ResetPasswordPage />} />
@@ -111,9 +113,10 @@ export default function App() {
           <Route path="profil" element={<S><ProfilePage /></S>} />
           <Route path="a-propos" element={<S><AboutPage /></S>} />
           <Route path="demo" element={<S><DemoTourPage /></S>} />
-          <Route path="*" element={<NotFound />} />
         </Route>
+        <Route path="*" element={<S><NotFoundPage /></S>} />
       </Routes>
+      <CookieBanner />
       <Toaster />
       <ConfirmHost />
     </>

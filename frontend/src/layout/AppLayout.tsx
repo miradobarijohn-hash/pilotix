@@ -18,6 +18,7 @@ import { useApi, invalidatePaths } from "../api/hooks";
 import { api, streamEvents } from "../api/client";
 import { useTheme, type ThemeChoice } from "../lib/theme";
 import { cx, initials, relative } from "../lib/format";
+import { setRobots } from "../lib/meta";
 import { Badge, Button, Dropdown, IconButton, toast } from "../components/ui";
 import { NAV, allowed } from "./nav";
 import { CommandPalette } from "./CommandPalette";
@@ -35,6 +36,7 @@ export function AppLayout() {
   const location = useLocation();
 
   useEffect(() => setNavOpen(false), [location.pathname]);
+  useEffect(() => setRobots(true), []);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {

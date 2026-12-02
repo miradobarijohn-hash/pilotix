@@ -14,6 +14,7 @@ import {
   Receipt,
   Send,
   ShieldCheck,
+  Sparkles,
   X,
 } from "lucide-react";
 import type { Page } from "../../api/client";
@@ -590,6 +591,17 @@ function QuoteForm({ quote, onClose }: { quote: Quote | null; onClose: () => voi
     if (!editing) setContactId("");
   }, [account?.id, editing]);
 
+  // DEV-09 : description de l'offre proposée par le LLM à partir du catalogue et du besoin du compte (texte modifiable).
+  const describe = useApiMutation<{ description: string; method: string }, { body: unknown }>("post", "/quotes/describe-offer", {
+    silentError: true,
+    onSuccess: (r) => {
+      setNotes((n) => (n.trim() ? `${n.trim()}\n\n${r.description}` : r.description));
+      toast.info(r.method === "llm" ? "Description proposée par l'IA" : "Description composée à partir du catalogue", "Relisez-la et modifiez-la avant d'enregistrer.");
+    },
+    onError: (e) => toast.error("Description impossible", (e as { userMessage?: string }).userMessage ?? "Choisissez un client et au moins un article."),
+  });
+  const canDescribe = !!account; // le serveur exige au moins un article du catalogue ou un besoin noté sur le compte
+
   const rate = taxRate ?? settings?.taxRate ?? 0;
   const totals = computeTotals(lines, rate);
   const maxDisc = settings?.maxDiscountPct ?? 15;
@@ -702,6 +714,17 @@ function QuoteForm({ quote, onClose }: { quote: Quote | null; onClose: () => voi
             />
             <Textarea label="Conditions de paiement" rows={2} value={terms} onChange={(e) => setTerms(e.target.value)} />
             <Textarea label="Notes (visibles sur le devis)" rows={3} value={notes} onChange={(e) => setNotes(e.target.value)} />
+            <Button
+              size="sm"
+              variant="ghost"
+              icon={<Sparkles />}
+              loading={describe.isPending}
+              disabled={!canDescribe}
+              title={canDescribe ? "Propose une description à partir des articles choisis et du besoin du client" : "Choisissez d'abord un client"}
+              onClick={() => account && describe.mutate({ body: { accountId: account.id, productIds: lines.map((l) => l.productId).filter(Boolean) } })}
+            >
+              Suggérer une description (IA)
+            </Button>
           </div>
           <div className="stack">
             <TotalsBox gross={totals.gross} discount={totals.discount} net={totals.net} tax={totals.tax} total={totals.total} taxRate={rate} />

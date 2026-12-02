@@ -115,6 +115,8 @@ export type Opportunity = {
   weightedAmount: number;
   stale: boolean;
   dueSoon: boolean;
+  /** Probabilité estimée par le modèle actif (PIP-06), indicative ; null si le compte n'a pas été scoré par le modèle. */
+  mlWinProbability?: { probability: number; ciLow: number | null; ciHigh: number | null; modelVersion: string } | null;
 };
 
 export type Task = {

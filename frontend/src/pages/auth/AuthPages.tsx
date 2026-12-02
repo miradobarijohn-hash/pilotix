@@ -5,7 +5,7 @@ import { api, ApiError, type TokenResponse } from "../../api/client";
 import { useApi } from "../../api/hooks";
 import { ROLE_LABELS, useAuth, type Role, type User } from "../../auth/AuthProvider";
 import { Button, Callout, FormError, Input, PageLoader } from "../../components/ui";
-import { AuthShell } from "./AuthShell";
+import { AuthShell, Honeypot } from "./AuthShell";
 
 function PasswordInput({ label, value, onChange, autoComplete, hint, error }: {
   label: string;
@@ -42,6 +42,9 @@ function PasswordInput({ label, value, onChange, autoComplete, hint, error }: {
   );
 }
 
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const emailProblem = (v: string) => (!v.trim() ? "Saisissez votre adresse e-mail." : !EMAIL_RE.test(v.trim()) ? "Cette adresse e-mail semble invalide (exemple : nom@entreprise.mg)." : null);
+
 export function LoginPage() {
   const { login } = useAuth();
   const navigate = useNavigate();
@@ -50,12 +53,18 @@ export function LoginPage() {
   const [password, setPassword] = useState("");
   const [totp, setTotp] = useState("");
   const [needTotp, setNeedTotp] = useState(false);
+  const [trap, setTrap] = useState("");
+  const [emailError, setEmailError] = useState<string | null>(null);
   const [error, setError] = useState<ApiError | null>(null);
   const [loading, setLoading] = useState(false);
   const from = (location.state as { from?: string } | null)?.from ?? "/";
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
+    if (trap) return; // robot : on ignore sans rien signaler
+    const problem = emailProblem(email);
+    setEmailError(problem);
+    if (problem) return;
     setLoading(true);
     setError(null);
     try {
@@ -77,14 +86,15 @@ export function LoginPage() {
   };
 
   return (
-    <AuthShell>
+    <AuthShell title="Connexion">
       <h1>Connexion</h1>
       <p className="muted" style={{ marginBottom: 24 }}>
         Accédez à votre espace commercial.
       </p>
       <form className="stack" onSubmit={submit} noValidate>
         {error && <FormError error={error} />}
-        <Input label="Adresse e-mail" type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="username" required autoFocus />
+        <Honeypot value={trap} onChange={setTrap} />
+        <Input label="Adresse e-mail" type="email" value={email} onChange={(e) => { setEmail(e.target.value); setEmailError(null); }} error={emailError} autoComplete="username" required autoFocus />
         <PasswordInput label="Mot de passe" value={password} onChange={setPassword} autoComplete="current-password" />
         {needTotp && (
           <Input label="Code d'authentification (6 chiffres)" value={totp} onChange={(e) => setTotp(e.target.value)} inputMode="numeric"
@@ -108,10 +118,19 @@ export function LoginPage() {
 export function ForgotPasswordPage() {
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState<string | null>(null);
+  const [trap, setTrap] = useState("");
+  const [emailError, setEmailError] = useState<string | null>(null);
   const [error, setError] = useState<ApiError | null>(null);
   const [loading, setLoading] = useState(false);
   const submit = async (e: FormEvent) => {
     e.preventDefault();
+    if (trap) {
+      setSent("Si cette adresse existe, un lien de réinitialisation vient d'être envoyé."); // réponse neutre pour un robot
+      return;
+    }
+    const problem = emailProblem(email);
+    setEmailError(problem);
+    if (problem) return;
     setLoading(true);
     setError(null);
     try {
@@ -124,7 +143,7 @@ export function ForgotPasswordPage() {
     }
   };
   return (
-    <AuthShell>
+    <AuthShell title="Mot de passe oublié">
       <h1>Mot de passe oublié</h1>
       <p className="muted" style={{ marginBottom: 24 }}>
         Indiquez votre adresse : vous recevrez un lien valable une heure.
@@ -134,9 +153,10 @@ export function ForgotPasswordPage() {
           {sent}
         </Callout>
       ) : (
-        <form className="stack" onSubmit={submit}>
+        <form className="stack" onSubmit={submit} noValidate>
           {error && <FormError error={error} />}
-          <Input label="Adresse e-mail" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoFocus />
+          <Honeypot value={trap} onChange={setTrap} />
+          <Input label="Adresse e-mail" type="email" value={email} onChange={(e) => { setEmail(e.target.value); setEmailError(null); }} error={emailError} autoComplete="email" required autoFocus />
           <Button type="submit" variant="primary" size="lg" block loading={loading}>
             Envoyer le lien
           </Button>
@@ -182,7 +202,7 @@ export function ResetPasswordPage() {
     }
   };
   return (
-    <AuthShell>
+    <AuthShell title="Nouveau mot de passe">
       <h1>Nouveau mot de passe</h1>
       <p className="muted" style={{ marginBottom: 24 }}>
         Choisissez une phrase de passe d'au moins 12 caractères.
@@ -234,7 +254,7 @@ export function ActivationPage() {
   };
 
   return (
-    <AuthShell>
+    <AuthShell title="Activation du compte">
       <h1>Activer votre compte</h1>
       {info.isLoading && <PageLoader label="Vérification de l'invitation…" />}
       {(info.error || !token) && (
@@ -286,7 +306,7 @@ export function ForcePasswordChangePage() {
     }
   };
   return (
-    <AuthShell>
+    <AuthShell title="Changer le mot de passe">
       <h1>Choisissez votre mot de passe</h1>
       <p className="muted" style={{ marginBottom: 20 }}>
         Bonjour {user?.fullName}, votre compte a été créé avec un mot de passe provisoire. Remplacez-le pour accéder à Pilotix.

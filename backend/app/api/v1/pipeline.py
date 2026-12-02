@@ -7,7 +7,7 @@ from sqlalchemy import and_, select
 
 from app.core.deps import DB, Current, Paging, Writer
 from app.core.errors import AppError, BadRequest, Forbidden
-from app.models import Account, Opportunity, Task
+from app.models import Account, Opportunity, Score, Task
 from app.repositories.base import apply_patch, bump, check_version, get_scoped, paginate, scoped
 from app.schemas.commerce import (
     MoveIn,
@@ -37,13 +37,30 @@ async def _account_names(db, ids) -> dict:
     return dict((await db.execute(select(Account.id, Account.name).where(Account.id.in_(ids)))).all()) if ids else {}
 
 
-def opp_out(o: Opportunity, names: dict) -> dict:
+async def _ml_probabilities(db, account_ids) -> dict:
+    """Dernière probabilité estimée par le modèle actif (PIP-06), par compte. Indicatif : absente si aucun modèle n'a scoré le compte."""
+    ids = list({i for i in account_ids if i})
+    if not ids:
+        return {}
+    rows = (await db.execute(select(Score.account_id, Score.probability, Score.ci_low, Score.ci_high, Score.model_version)
+                             .where(Score.account_id.in_(ids), Score.method == "ml", Score.probability.is_not(None))
+                             .order_by(Score.computed_at.desc()))).all()
+    out: dict = {}
+    for acc_id, prob, lo, hi, version in rows:
+        if acc_id not in out:  # la première ligne est la plus récente
+            out[acc_id] = {"probability": round(float(prob) * 100), "ciLow": None if lo is None else round(float(lo) * 100),
+                           "ciHigh": None if hi is None else round(float(hi) * 100), "modelVersion": version}
+    return out
+
+
+def opp_out(o: Opportunity, names: dict, ml: dict | None = None) -> dict:
     d = OpportunityOut.model_validate(o).model_dump(by_alias=True, mode="json")
     d["accountName"] = names.get(o.account_id)
     d["weightedAmount"] = round(o.amount * o.probability / 100)
     ref = o.stage_changed_at or o.updated_at
     d["stale"] = o.stage in STAGES and ref is not None and (now() - ref).days >= STALE_DAYS
     d["dueSoon"] = bool(o.due_date and o.stage in STAGES and (o.due_date - now().date()).days <= 7)
+    d["mlWinProbability"] = (ml or {}).get(o.account_id)  # indicatif (PIP-06), à côté de la probabilité saisie
     return d
 
 
@@ -61,7 +78,8 @@ async def list_opportunities(current: Current, db: DB, stage: str | None = None,
         stmt = stmt.where(Opportunity.name.ilike(f"%{q}%"))
     rows = (await db.execute(stmt.order_by(Opportunity.due_date.asc().nulls_last()))).scalars().all()
     names = await _account_names(db, [o.account_id for o in rows])
-    items = [opp_out(o, names) for o in rows]
+    ml = await _ml_probabilities(db, [o.account_id for o in rows])
+    items = [opp_out(o, names, ml) for o in rows]
     columns = []
     for s in STAGES + (["Gagnée", "Perdue"] if include_closed else []):
         col = [i for i in items if i["stage"] == s]
@@ -93,7 +111,7 @@ async def create_opportunity(body: OpportunityIn, current: Writer, db: DB):
 @router.get("/opportunities/{opp_id}")
 async def get_opportunity(opp_id: uuid.UUID, current: Current, db: DB):
     o = await get_scoped(db, Opportunity, opp_id, current, "Opportunité")
-    return opp_out(o, await _account_names(db, [o.account_id]))
+    return opp_out(o, await _account_names(db, [o.account_id]), await _ml_probabilities(db, [o.account_id]))
 
 
 @router.patch("/opportunities/{opp_id}")

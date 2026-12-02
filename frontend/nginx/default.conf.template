@@ -2,6 +2,17 @@
 # Même origine pour le navigateur : le cookie de session httpOnly fonctionne sans CORS.
 # ${API_UPSTREAM} est remplacé au démarrage (image officielle nginx, dossier templates).
 
+# HTTPS : derrière un proxy TLS (Caddy, Cloudflare, répartiteur de charge), l'en-tête X-Forwarded-Proto indique le protocole
+# vu par le visiteur. En http on redirige vers https (301) ; en https on envoie HSTS (le navigateur n'essaiera plus http).
+map $http_x_forwarded_proto $hsts_value {
+  default "";
+  https "max-age=31536000; includeSubDomains";
+}
+map $http_x_forwarded_proto $forwarded_proto {
+  default $http_x_forwarded_proto;
+  "" $scheme;
+}
+
 server {
   listen 80;
   server_name _;
@@ -10,17 +21,23 @@ server {
   client_max_body_size 20m;
   server_tokens off;
 
+  if ($http_x_forwarded_proto = "http") {
+    return 301 https://$host$request_uri;
+  }
+
   gzip on;
   gzip_comp_level 6;
   gzip_min_length 1024;
-  gzip_types text/plain text/css application/javascript application/json image/svg+xml application/manifest+json;
+  gzip_vary on;
+  gzip_types text/plain text/css text/xml application/xml application/javascript application/json image/svg+xml application/manifest+json;
 
   # En-têtes de sécurité (hérités par les blocs location qui ne définissent pas leurs propres add_header).
+  add_header Strict-Transport-Security $hsts_value always;
   add_header X-Content-Type-Options "nosniff" always;
   add_header X-Frame-Options "DENY" always;
   add_header Referrer-Policy "strict-origin-when-cross-origin" always;
   add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
-  add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://images.unsplash.com https://res.cloudinary.com; font-src 'self' data:; connect-src 'self'; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'" always;
+  add_header Content-Security-Policy "default-src 'self'; script-src 'self' ${ANALYTICS_HOST}; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://images.unsplash.com https://res.cloudinary.com; font-src 'self' data:; connect-src 'self' ${ANALYTICS_HOST}; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'" always;
 
   location = /healthz {
     access_log off;
@@ -36,7 +53,7 @@ server {
     proxy_set_header X-Real-IP $remote_addr;
     # Écrase l'en-tête reçu : un client ne peut pas usurper son adresse (limites de connexion par IP).
     proxy_set_header X-Forwarded-For $remote_addr;
-    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_set_header X-Forwarded-Proto $forwarded_proto;
     proxy_set_header Connection "";
     proxy_buffering off;
     proxy_cache off;
@@ -53,6 +70,17 @@ server {
     expires 1y;
     try_files $uri =404;
   }
+
+  # Images, icônes et polices : cache de 30 jours (revalidation ensuite).
+  location ~* \.(?:png|jpe?g|webp|gif|svg|ico|woff2?)$ {
+    access_log off;
+    expires 30d;
+    try_files $uri =404;
+  }
+
+  # Référencement : toujours à jour, jamais le repli vers l'application.
+  location = /robots.txt { expires 1h; try_files $uri =404; }
+  location = /sitemap.xml { expires 1h; try_files $uri =404; }
 
   # Application monopage : toute autre route renvoie index.html (jamais mis en cache).
   location / {

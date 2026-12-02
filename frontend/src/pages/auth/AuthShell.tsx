@@ -1,16 +1,40 @@
 import type { ReactNode } from "react";
+import { Link } from "react-router-dom";
 import { BrainCircuit, FileCheck2, ShieldCheck, Target } from "lucide-react";
 import { IMAGES } from "../../lib/images";
 import { BrandLogo } from "../../components/BrandLogo";
+import { usePageMeta } from "../../lib/meta";
+import "../public/public.css";
+
+/**
+ * Champ piège anti-spam : invisible pour une personne, mais rempli par la plupart des robots.
+ * Une valeur non vide fait ignorer l'envoi du formulaire (le serveur limite aussi le nombre de tentatives par adresse IP).
+ */
+export function Honeypot({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+  return (
+    <div className="hp-field" aria-hidden="true">
+      <label>
+        Ne pas remplir ce champ
+        <input type="text" name="website" tabIndex={-1} autoComplete="off" value={value} onChange={(e) => onChange(e.target.value)} />
+      </label>
+    </div>
+  );
+}
 
 /** Mise en page des écrans publics : formulaire à gauche, visuel de marque à droite. */
-export function AuthShell({ children }: { children: ReactNode }) {
+export function AuthShell({ children, title = "Connexion" }: { children: ReactNode; title?: string }) {
+  usePageMeta({ title, noindex: true });
   return (
     <div className="auth">
       <div className="auth-panel">
         <div className="auth-card">
-          <BrandLogo height={40} />
+          <Link to="/accueil" aria-label="Pilotix, page d'accueil"><BrandLogo height={40} /></Link>
           {children}
+          <nav className="auth-legal" aria-label="Informations légales">
+            <Link to="/accueil">Accueil</Link>
+            <Link to="/confidentialite">Confidentialité</Link>
+            <Link to="/conditions">Conditions d'utilisation</Link>
+          </nav>
         </div>
       </div>
       <div className="auth-visual" aria-hidden>

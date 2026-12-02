@@ -1,11 +1,11 @@
 import { useMemo, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
-import { Banknote, Building2, Crown, FileText, Plus, Receipt, Users } from "lucide-react";
+import { AlertTriangle, Banknote, Building2, Crown, FileText, Plus, Receipt, Users } from "lucide-react";
 import { useApi } from "../../api/hooks";
 import type { Page } from "../../api/client";
 import { useAuth } from "../../auth/AuthProvider";
 import { BarChart, DonutChart } from "../../components/charts";
-import { ButtonLink, Button, Card, DataTable, EmptyState, PageHeader, Pagination, SearchInput, Select, Skeleton, Stat, type Column } from "../../components/ui";
+import { Badge, ButtonLink, Button, Card, DataTable, EmptyState, PageHeader, Pagination, SearchInput, Select, Skeleton, Stat, type Column } from "../../components/ui";
 import { money, moneyShort, num, pct, relative } from "../../lib/format";
 import { AccountDrawer } from "./AccountDrawer";
 import { AccountForm } from "./AccountForm";
@@ -13,6 +13,37 @@ import { OwnerChip, SECTORS, useDebounced, useTeam, type Account } from "./share
 import "./crm.css";
 
 const PAGE_SIZE = 200;
+
+type ChurnItem = { accountId: string; name: string; sector: string | null; lifetimeRevenue: number; score: number; level: "Faible" | "Moyen" | "Élevé"; reasons: string[] };
+
+/** CLI-07 : clients à risque de départ (inactivité, messages négatifs, factures en retard), avec la raison de chaque alerte. */
+function ChurnRiskCard({ onOpen }: { onOpen: (id: string) => void }) {
+  const risk = useApi<{ items: ChurnItem[]; total: number }>("/accounts/churn-risk", { limit: 8 });
+  const items = risk.data?.items ?? [];
+  return (
+    <Card title="Clients à risque de départ" subtitle="Indicateur d'aide : à vérifier avant d'agir, jamais une décision automatique.">
+      {!risk.data ? (
+        <Skeleton height={80} />
+      ) : items.length === 0 ? (
+        <p className="muted small">Aucun client à risque détecté : commandes récentes, pas de message négatif, factures à jour.</p>
+      ) : (
+        <ul className="stack" style={{ listStyle: "none", margin: 0, padding: 0, gap: 8 }}>
+          {items.map((c) => (
+            <li key={c.accountId} className="spread" style={{ alignItems: "flex-start", gap: 12 }}>
+              <div style={{ minWidth: 0 }}>
+                <Button size="sm" variant="ghost" onClick={() => onOpen(c.accountId)} style={{ fontWeight: 600, paddingLeft: 0 }}>{c.name}</Button>
+                <div className="muted xs">{c.reasons.join(" ")}</div>
+              </div>
+              <Badge tone={c.level === "Élevé" ? "danger" : "warning"} icon={<AlertTriangle size={12} />} title={`Score de risque : ${c.score} sur 100`}>
+                {c.level} · {c.score}
+              </Badge>
+            </li>
+          ))}
+        </ul>
+      )}
+    </Card>
+  );
+}
 
 export default function ClientsPage() {
   const { id } = useParams();
@@ -164,6 +195,8 @@ export default function ClientsPage() {
           {!list.data ? <Skeleton height={240} /> : stats.donut.length ? <DonutChart data={stats.donut} size={170} centerValue={moneyShort(stats.total, "")} centerLabel="Ar" valueFormat={(v) => money(v)} /> : <p className="muted small">Pas encore de chiffre d'affaires.</p>}
         </Card>
       </div>
+
+      <ChurnRiskCard onOpen={open} />
 
       <div className="card" style={{ padding: 12 }}>
         <div className="toolbar">

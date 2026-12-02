@@ -13,6 +13,7 @@ import {
   Mail,
   MessageSquareText,
   PhoneCall,
+  Printer,
   Send,
   ShieldCheck,
   Sparkles,
@@ -136,8 +137,16 @@ export default function InsightsPage() {
       <PageHeader
         title="Analyses & copilote"
         subtitle="Recommandations expliquées, questions en langage naturel sur vos données et aide au choix des prochaines actions. Tout reste à valider par un humain."
+        actions={
+          <Button variant="ghost" icon={<Printer />} className="no-print" onClick={() => window.print()} title="Ouvre l'impression : choisissez « Enregistrer au format PDF » comme imprimante">
+            Rapport PDF
+          </Button>
+        }
       />
-      <Tabs items={tabs} value={active} onChange={setTab} className="no-shrink" />
+      <p className="print-only small" style={{ margin: 0 }}>
+        Rapport d'analyse Pilotix · {new Date().toLocaleDateString("fr-FR")} · Les recommandations sont des aides à la décision à valider par un humain.
+      </p>
+      <Tabs items={tabs} value={active} onChange={setTab} className="no-shrink no-print" />
       {active === "recommandations" && <RecommendationsTab />}
       {active === "copilote" && <CopilotTab />}
       {active === "actions" && <NextActionsTab />}

@@ -21,7 +21,7 @@ from app.schemas.crm import (
     MergeIn,
 )
 from app.services import accounts as svc
-from app.services import audit, nl_search, normalize, scoring
+from app.services import audit, churn, nl_search, normalize, scoring
 
 router = APIRouter(tags=["Comptes et contacts"])
 
@@ -125,6 +125,25 @@ async def merge(body: MergeIn, current: Writer, db: DB):
 async def bulk(body: BulkIn, current: Writer, db: DB):
     rows = list((await db.execute(scoped(select(Account).where(Account.id.in_(body.ids)), Account, current))).scalars())
     return await svc.bulk(db, current, rows, body.action, body.value)
+
+
+@router.get("/accounts/churn-risk")
+async def churn_risk_list(current: Current, db: DB, min_level: Literal["Moyen", "Élevé"] = Query("Moyen", alias="minLevel"), limit: int = Query(50, ge=1, le=200)):
+    """Clients à risque de départ (CLI-07), du plus exposé au moins exposé. Respecte le périmètre de l'utilisateur."""
+    clients = list((await db.execute(scoped(select(Account).where(Account.kind == "client", Account.status == "Actif"), Account, current)
+                                    .order_by(Account.last_contact_at.asc().nulls_first()).limit(500))).scalars())
+    risks = await churn.compute(db, clients)
+    floor = 60 if min_level == "Élevé" else 30
+    items = [{"accountId": str(a.id), "name": a.name, "sector": a.sector, "lifetimeRevenue": a.lifetime_revenue, **risks[a.id]}
+             for a in clients if risks[a.id]["score"] >= floor]
+    items.sort(key=lambda i: (-i["score"], -(i["lifetimeRevenue"] or 0)))
+    return {"items": items[:limit], "total": len(items)}
+
+
+@router.get("/accounts/{account_id}/churn-risk")
+async def churn_risk_one(account_id: uuid.UUID, current: Current, db: DB):
+    account = await get_scoped(db, Account, account_id, current, "Compte")
+    return (await churn.compute(db, [account]))[account.id]
 
 
 @router.get("/accounts/{account_id}")
